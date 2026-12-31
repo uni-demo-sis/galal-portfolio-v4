@@ -597,7 +597,7 @@ html{scroll-behavior:auto}
 .work-word{transform:none;will-change:auto}
 #peekRobot{inset-inline-start:auto;left:0;transform:translate(-50%,16px)}
 #siteHeader.scrolled #peekRobot{transform:translate(-50%,0)}
-#peekRobot{transition:opacity .4s ease}
+#peekRobot{transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
 #botEyes{transition:none}
 .hero-glow,.blob-glow{will-change:left,top,opacity}
 #scrollProgress{position:fixed;top:0;left:0;right:0;height:3px;z-index:195;pointer-events:none;
@@ -1020,8 +1020,8 @@ html.js body:not(.entered) #siteHeader{opacity:0;transform:translateY(-18px)}
 #intro .mono .intro-space,#intro .mono .intro-word{animation:none}
 #intro .mono .intro-title .dot{animation:pulse 1.6s infinite}
 #intro .mono .intro-title-text{animation:none}
-#intro{transition:background .95s ease}
-#introCanvas,.intro-vignette{transition:opacity .5s ease}
+#intro{transition:background .5s ease}
+#introCanvas,.intro-vignette{transition:opacity .35s ease}
 #intro.flying{background:transparent;pointer-events:none}
 #intro.flying #introCanvas,#intro.flying .intro-vignette{opacity:0}
 #intro.done{opacity:1}
@@ -1703,12 +1703,24 @@ $$('[data-contours]').forEach(function(el,idx){
         dw:Math.round((a.width-b.width)*10)/10,dh:Math.round((a.height-b.height)*10)/10};
     });
     window.__introState.flipDiffs=diffs;
-    flipAnims.forEach(function(a){try{a.cancel()}catch(e){}});
+    /* v14 seamless handoff: NEVER cancel the flight animations here —
+       cancelling snaps clones back to their intro position for one visible
+       frame while the intro fades (the jump Galal saw). Instead reveal the
+       real targets underneath the landed clones, then crossfade the clones
+       out while perfectly aligned on top of them. */
     flipPairs.forEach(function(pair){pair.target.classList.remove('flip-hidden')});
     document.body.classList.add('intro-landed');
-    document.body.classList.remove('landing');
-    intro.style.transition='opacity .22s ease';intro.style.opacity='0';
-    removeTimer=setTimeout(cleanup,240);
+    intro.style.pointerEvents='none';
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      flipPairs.forEach(function(pair){
+        try{pair.el.animate([{opacity:1},{opacity:0}],
+          {duration:200,easing:'ease-out',fill:'forwards'});}catch(e){}
+      });
+      /* keep body.landing (parallax + robot frozen) until crossfade ends,
+         so targets cannot drift away from the clones mid-handoff */
+      removeTimer=setTimeout(function(){
+        document.body.classList.remove('landing');cleanup();},230);
+    });});
   }
   function startFlight(flightMs){
     var logoEl=$('#introLogo'),robotEl=$('#introRobot'),
@@ -1721,8 +1733,11 @@ $$('[data-contours]').forEach(function(el,idx){
     flying=true;exitMs=flightMs;
     if(window.__introSafety)clearTimeout(window.__introSafety);
     window.__introSafety=setTimeout(forceFinish,flightMs+1100);
-    /* reveal the page underneath; real targets stay hidden until landing */
-    document.body.classList.add('entered','landing');
+    /* reveal the page underneath; real targets stay hidden until landing.
+       v14: intro-landed NOW so peek robot is measured in its FINAL perch
+       (translateY(0)); measuring the pre-landing translateY(16px) state made
+       the real robot jump 16px up at the swap. flip-hidden keeps it unseen. */
+    document.body.classList.add('entered','landing','intro-landed');
     [logoT,robotT,nameT,badgeT].forEach(function(el){el.classList.add('flip-hidden')});
     intro.classList.add('flying');
     /* peek robot's final perch = above the brand logo centre */
@@ -1762,6 +1777,16 @@ $$('[data-contours]').forEach(function(el,idx){
       if(pair.key==='name'){
         /* morph type itself: font-size/width/colour become the hero name's,
            so glyphs land at real size instead of a stretched bitmap */
+        /* v14: rebuild clone with hero name's exact word structure + parting
+           offsets, so glyphs align 1:1 at handoff (letter-spans + wide space
+           made a visible double-ghost during crossfade) */
+        var heroStyle=document.querySelector('#home').style;
+        var w1x=heroStyle.getPropertyValue('--w1-x')||'0px',
+            w2x=heroStyle.getPropertyValue('--w2-x')||'0px';
+        var ar=document.documentElement.lang==='ar';
+        el.innerHTML='<span class="intro-word" style="transform:translateX('+w1x+')">'+
+          (ar?'جلال':'Galal')+'</span> <span class="intro-word" style="transform:translateX('+w2x+')">'+
+          (ar?'الشوربجي':'Shorbagy')+'</span>';
         el.style.whiteSpace=innerWidth<=820?'normal':'nowrap';el.style.textAlign='center';el.style.height='auto';
         el.style.lineHeight=document.documentElement.lang==='ar'?'1.35':'1';
         dx=to.left-from.left;dy=to.top-from.top;
@@ -1778,27 +1803,40 @@ $$('[data-contours]').forEach(function(el,idx){
         if(document.documentElement.lang==='ar'){
           frames[1].letterSpacing='0';frames[2].letterSpacing='0';}
       }else{
-        var s=(pair.key==='title')?sx:Math.min(sx,sy);
-        var midS=1+(s-1)*.55;
+        /* v14: exact per-axis scale so clone rect == target rect at landing
+           (uniform min-scale left robot/title a few px off), and no overshoot
+           keyframe — velocity eases continuously into the landing. */
+        var midSx=1+(sx-1)*.55,midSy=1+(sy-1)*.55;
         frames=[
-          {transform:'translate(0,0) rotate(0deg) scale(1)',offset:0},
-          {transform:'translate('+(dx*.52)+'px,'+(dy*.52+pair.arc)+'px) rotate('+pair.rot+'deg) scale('+midS+')',offset:.55},
-          {transform:'translate('+(dx*1.012)+'px,'+(dy*1.012-3)+'px) rotate(0deg) scale('+(s*1.015)+')',offset:.86},
-          {transform:'translate('+dx+'px,'+dy+'px) rotate(0deg) scale('+s+')',offset:1}
+          {transform:'translate(0,0) rotate(0deg) scale(1,1)',offset:0},
+          {transform:'',offset:.55},
+          {transform:'',offset:1}
         ];
         if(pair.key==='title'){
           var bs=getComputedStyle(pair.target);
           frames[0].backgroundColor='rgba(8,8,8,.88)';frames[0].color='#ffffff';frames[0].textTransform='uppercase';
-          frames[3].backgroundColor=bs.backgroundColor;frames[3].color=bs.color;frames[3].textTransform='none';
+          frames[0].fontSize=getComputedStyle(el).fontSize;frames[0].letterSpacing=getComputedStyle(el).letterSpacing;
+          frames[2].backgroundColor=bs.backgroundColor;frames[2].color=bs.color;frames[2].textTransform='none';
+          frames[2].fontSize=bs.fontSize;frames[2].letterSpacing='normal';
+          frames[2].borderColor=bs.borderColor;frames[2].boxShadow=bs.boxShadow;
+        }
+        if(pair.key==='robot'){
+          /* morph intro robot's big soft shadow into peek robot's own filter */
+          frames[0].filter='drop-shadow(0 22px 28px rgba(0,0,0,.65)) drop-shadow(0 0 22px rgba(255,255,255,.18))';
+          frames[2].filter='drop-shadow(0 6px 14px rgba(128,128,128,.75)) drop-shadow(0 2px 4px rgba(113,113,113,.45))';
+        }
+        if(pair.key==='logo'){
+          frames[0].filter='drop-shadow(0 30px 50px rgba(0,0,0,.45))';
+          frames[2].filter='drop-shadow(0 10px 26px rgba(0,0,0,.35))';
         }
         /* scale about centre: fixed box origin is top-left, compensate */
         frames.forEach(function(f,i){
-          var sc=[1,midS,s*1.015,s][i];
-          var ox=(from.width-from.width*sc)/2,oy=(from.height-from.height*sc)/2;
-          var tx=[0,dx*.52,dx*1.012,dx][i]+ox;
-          var ty=[0,dy*.52+pair.arc,dy*1.012-3,dy][i]+oy;
+          var scx=[1,midSx,sx][i],scy=[1,midSy,sy][i];
+          var ox=(from.width-from.width*scx)/2,oy=(from.height-from.height*scy)/2;
+          var tx=[0,dx*.52,dx][i]+ox;
+          var ty=[0,dy*.52+pair.arc,dy][i]+oy;
           f.transform='translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) rotate('+
-            [0,pair.rot,0,0][i]+'deg) scale('+sc+')';
+            [0,pair.rot,0][i]+'deg) scale('+scx+','+scy+')';
         });
       }
       var anim=el.animate(frames,{duration:dur,delay:delay,fill:'forwards',
@@ -2325,11 +2363,13 @@ function measure(){
   function centre(sel){var el=bar.querySelector(sel);if(!el)return br.width/2;
     var r=el.getBoundingClientRect();return r.left-br.left+r.width/2;}
   var pillVisible=$('#navPill').offsetParent!==null;
-  robotTargets={home:centre('.logo'),
-    about:pillVisible?centre('[data-nav="about"]'):centre('.logo'),
-    skills:pillVisible?centre('[data-nav="skills"]'):centre('.logo'),
-    projects:pillVisible?centre('[data-nav="projects"]'):centre('.logo'),
-    education:pillVisible?centre('[data-nav="education"]'):centre('.logo'),
+  /* v14: home perch = logo TILE centre (where intro robot lands), not the
+     whole brand block — otherwise robot jumps sideways right after landing */
+  robotTargets={home:centre('.logo .gs'),
+    about:pillVisible?centre('[data-nav="about"]'):centre('.logo .gs'),
+    skills:pillVisible?centre('[data-nav="skills"]'):centre('.logo .gs'),
+    projects:pillVisible?centre('[data-nav="projects"]'):centre('.logo .gs'),
+    education:pillVisible?centre('[data-nav="education"]'):centre('.logo .gs'),
     contact:centre('.head-cta')};
   if(robotX===null)robotX=robotTargets.home;
 }
@@ -2463,7 +2503,10 @@ function ticker(now){
   sheenSmooth+=(sheenTarget-sheenSmooth)*k;
   glowSmooth.x+=(glowTarget.x-glowSmooth.x)*kSlow;
   glowSmooth.y+=(glowTarget.y-glowSmooth.y)*kSlow;
-  if(heroVisible){
+  /* v14: freeze hero parallax while intro elements fly home — targets were
+     measured once, so drifting name/badge mid-flight = landing offset jump.
+     Resumes smoothly from the frozen values after handoff. */
+  if(heroVisible&&!document.body.classList.contains('landing')){
     /* idle breathing / phone auto-sweep so the name never sits dead-fixed */
     if(!reduced&&now-lastPointerAt>3200){
       var amp=finePointer?.20:.58,sp=finePointer?.32:.5;
