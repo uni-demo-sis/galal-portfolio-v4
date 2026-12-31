@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Galal Shorbagy — AI Student &amp; Web Developer</title>
+<meta name="theme-color" content="#e9e7f1">
 <meta name="description" content="Galal Shorbagy — first-year Faculty of Computers and Information student (AI Program) at Zagazig National University, building full-stack websites and business systems.">
 <script>
 (function(){try{
@@ -14,17 +15,20 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/hubot-sans@5/index.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f3f1fb; --bg2:#e7e1fa; --ink:#16122b; --muted:#5d5680; --violet:#6d3df0;
+  --bg:#e9e7f1; --bg2:#ddd6f2; --ink:#16122b; --muted:#5d5680; --violet:#6d3df0;
   --violet2:#9a6bff; --lav:#cfc3f7; --card:#ffffff; --line:rgba(22,18,43,.12);
   --glass:rgba(255,255,255,.86); --glass-line:rgba(22,18,43,.10);
   --dark:#120d2b; --dark2:#0d0a1f; --dark-ink:#f2efff; --dark-muted:#b3a9dd;
   --green:#22c55e; --pink:#ec4899;
   --shadow:0 24px 60px -18px rgba(60,35,140,.22);
   --radius:28px; --wrap:1300px;
-  --font:"Plus Jakarta Sans","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --font:"Inter","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-display:"Hubot Sans Variable","Hubot Sans","Plus Jakarta Sans","IBM Plex Sans Arabic",system-ui,sans-serif;
 }
 html[data-theme="dark"]{
   --bg:#0d0a1f; --bg2:#1a1440; --ink:#f2efff; --muted:#b3a9dd; --violet:#9a6bff;
@@ -46,7 +50,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 img{max-width:100%;display:block}
 :focus-visible{outline:3px solid var(--violet2);outline-offset:3px;border-radius:8px}
 .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(20px,4vw,48px)}
-h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.02}
+h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:-.03em;line-height:1.02}
 html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{letter-spacing:0;line-height:1.3}
 
 /* intro */
@@ -68,11 +72,11 @@ html.no-intro #intro{display:none}
 #skipIntro:hover{background:rgba(255,255,255,.22)}
 
 /* header */
-header{position:fixed;top:0;inset-inline:0;z-index:100;padding:24px clamp(14px,3vw,36px)}
+#siteHeader{position:fixed;top:0;inset-inline:0;z-index:100;padding:24px clamp(14px,3vw,36px)}
 .bar{position:relative;max-width:1400px;margin-inline:auto;display:flex;align-items:center;gap:18px;
   padding:10px 14px;border-radius:999px;border:1px solid transparent;
   transition:background .45s ease,border-color .45s ease,box-shadow .45s ease}
-header.scrolled .bar{background:var(--glass);border-color:var(--glass-line);
+#siteHeader.scrolled .bar{background:var(--glass);border-color:var(--glass-line);
   backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:var(--shadow)}
 .logo{display:flex;align-items:center;gap:12px;min-height:48px;flex:none}
 .logo .gs{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;
@@ -82,7 +86,7 @@ header.scrolled .bar{background:var(--glass);border-color:var(--glass-line);
 .logo .who small{color:var(--muted);font-size:12px;font-weight:600}
 .nav-pill{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:999px;
   background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-header.scrolled .nav-pill{background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+#siteHeader.scrolled .nav-pill{background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 .nav-pill a{padding:10px 20px;border-radius:999px;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center;transition:background .3s ease,color .3s ease}
 .nav-pill a:hover{color:var(--violet)}
 .nav-pill a.active{background:var(--violet);color:#fff}
@@ -107,7 +111,7 @@ html[data-theme="dark"] .pill-dark{background:#f2efff;color:#14101f}
 #menuBtn{display:none}
 #peekRobot{position:absolute;top:-25px;inset-inline-start:8%;width:46px;height:36px;pointer-events:none;
   opacity:0;transform:translateY(16px);transition:opacity .4s ease,transform .4s ease;z-index:2}
-header.scrolled #peekRobot{opacity:1;transform:translateY(0)}
+#siteHeader.scrolled #peekRobot{opacity:1;transform:translateY(0)}
 #peekRobot svg{width:100%;height:100%;overflow:visible}
 
 /* mobile menu */
@@ -116,7 +120,7 @@ header.scrolled #peekRobot{opacity:1;transform:translateY(0)}
 #mobileMenu.open{visibility:visible;opacity:1}
 #mobileMenu .mm-top{display:flex;justify-content:space-between;align-items:center}
 #mobileMenu nav{margin-top:7vh;display:flex;flex-direction:column;gap:4px}
-#mobileMenu nav a{font-size:clamp(38px,11vw,56px);font-weight:800;letter-spacing:-.03em;padding:8px 0;min-height:64px;display:flex;align-items:center}
+#mobileMenu nav a{font-family:var(--font-display);font-size:clamp(38px,11vw,56px);font-weight:800;letter-spacing:-.03em;padding:8px 0;min-height:64px;display:flex;align-items:center}
 html[lang="ar"] #mobileMenu nav a{letter-spacing:0}
 #mobileMenu nav a:hover{color:var(--violet2)}
 #mobileMenu .mm-foot{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap}
@@ -141,11 +145,9 @@ html[lang="ar"] #mobileMenu nav a{letter-spacing:0}
 .hero-badge .dot{width:10px;height:10px;border-radius:50%;background:var(--green);flex:none;
   box-shadow:0 0 0 0 rgba(34,197,94,.55);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-.hero-name{position:absolute;top:20.5%;inset-inline:0;z-index:2;text-align:center;white-space:nowrap;
+.hero-name{font-family:var(--font-display);position:absolute;top:20.5%;inset-inline:0;z-index:2;text-align:center;white-space:nowrap;
   font-size:min(11.2vw,172px);font-weight:800;letter-spacing:-.035em;line-height:1;
-  background:linear-gradient(100deg,var(--ink) 38%,var(--violet) 48%,var(--pink) 53%,var(--ink) 62%);
-  background-size:260% 100%;background-position:var(--sheen,97%) 0;
-  -webkit-background-clip:text;background-clip:text;color:transparent}
+  color:var(--ink)}
 html[lang="ar"] .hero-name{letter-spacing:0;font-size:min(12.5vw,185px);line-height:1.35}
 .portrait{position:absolute;z-index:3;left:50%;bottom:-9%;transform:translateX(-50%);
   width:min(880px,47vw);aspect-ratio:987/1180;touch-action:pan-y}
@@ -153,12 +155,12 @@ html[lang="ar"] .hero-name{letter-spacing:0;font-size:min(12.5vw,185px);line-hei
 .portrait .robot{opacity:0;transition:opacity .35s ease;
   -webkit-mask-image:radial-gradient(circle at var(--rx,55%) var(--ry,27%),#000 0 52px,rgba(0,0,0,.85) 74px,transparent 108px),radial-gradient(circle at calc(var(--rx,55%) + 34px) calc(var(--ry,27%) + 30px),#000 0 26px,transparent 62px);
   mask-image:radial-gradient(circle at var(--rx,55%) var(--ry,27%),#000 0 52px,rgba(0,0,0,.85) 74px,transparent 108px),radial-gradient(circle at calc(var(--rx,55%) + 34px) calc(var(--ry,27%) + 30px),#000 0 26px,transparent 62px)}
-.portrait .blob-glow{position:absolute;width:230px;height:260px;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;
+.portrait .blob-glow{position:absolute;width:170px;height:195px;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;
   pointer-events:none;opacity:0;transform:translate(-50%,-50%);z-index:2;
   background:radial-gradient(circle at 50% 46%,rgba(255,255,255,.8),rgba(236,72,153,.5) 34%,rgba(109,61,240,.42) 58%,transparent 74%);
   filter:blur(14px);mix-blend-mode:screen;transition:opacity .45s ease}
 .portrait.revealing .robot{opacity:1}
-.portrait.revealing .blob-glow{opacity:.95}
+.portrait.revealing .blob-glow{opacity:.55}
 .hero-intro{position:absolute;z-index:5;bottom:7.5%;inset-inline-start:clamp(20px,4.5vw,72px);
   width:min(430px,27vw);font-size:19.5px;line-height:1.55;color:var(--muted);font-weight:500}
 .hero-intro b{color:var(--ink)}
@@ -186,7 +188,7 @@ html[lang="ar"] .sec-label{letter-spacing:0;font-size:15px}
 .dark-sec .contours path{opacity:.12}
 #about{padding:clamp(70px,9vw,120px) 0 clamp(80px,10vw,130px)}
 #about .sec-label{color:var(--violet2)}
-.about-big{margin-top:38px;font-size:clamp(30px,3.75vw,54px);font-weight:800;letter-spacing:-.025em;line-height:1.28;max-width:1150px}
+.about-big{font-family:var(--font-display);margin-top:38px;font-size:clamp(30px,3.75vw,54px);font-weight:800;letter-spacing:-.025em;line-height:1.28;max-width:1150px}
 html[lang="ar"] .about-big{letter-spacing:0;line-height:1.55}
 .about-big .w{color:rgba(242,239,255,.22);transition:color .25s ease}
 .about-big .w.lit{color:#fff}
@@ -242,7 +244,7 @@ html[lang="ar"] .about-cols h3{letter-spacing:0;font-size:16px}
 /* WORK zoom */
 #work{background:var(--dark2);height:260vh}
 .work-sticky{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
-.work-word{font-size:min(24vw,340px);font-weight:800;letter-spacing:-.04em;color:#fff;line-height:1;
+.work-word{font-family:var(--font-display);font-size:min(24vw,340px);font-weight:800;letter-spacing:-.04em;color:#fff;line-height:1;
   transform:scale(var(--wz,1));opacity:var(--wo,1);will-change:transform,opacity;white-space:nowrap}
 html[lang="ar"] .work-word{letter-spacing:0}
 .work-word .dot-end{color:var(--violet2)}
@@ -404,11 +406,11 @@ footer{background:var(--dark2);color:#fff;overflow:hidden;padding-top:clamp(50px
 .foot-links a:hover{background:rgba(255,255,255,.1)}
 #toTop{min-height:48px;padding:11px 24px;border-radius:999px;background:#fff;color:#14101f;font-weight:800}
 #toTop:hover{background:var(--violet2);color:#fff}
-.foot-name{text-align:center;white-space:nowrap;font-weight:800;letter-spacing:-.035em;line-height:.92;
-  font-size:min(12.6vw,196px);transform:translateY(18%);
+.foot-name{font-family:var(--font-display);text-align:center;white-space:nowrap;font-weight:800;letter-spacing:-.035em;line-height:.92;
+  font-size:min(10.5vw,164px);transform:translateY(14%);
   background:linear-gradient(180deg,#c4a8ff,#6d3df0 72%,rgba(109,61,240,.25));
   -webkit-background-clip:text;background-clip:text;color:transparent}
-html[lang="ar"] .foot-name{letter-spacing:0;line-height:1.15;font-size:min(13.5vw,205px)}
+html[lang="ar"] .foot-name{letter-spacing:0;line-height:1.15;font-size:min(11.5vw,175px)}
 #toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,90px);z-index:180;background:#14101f;color:#fff;
   padding:15px 28px;border-radius:999px;font-weight:700;box-shadow:0 24px 50px -14px rgba(0,0,0,.5);
   transition:transform .45s cubic-bezier(.2,.9,.3,1.2);max-width:92vw;text-align:center}
@@ -417,6 +419,103 @@ html[lang="ar"] .foot-name{letter-spacing:0;line-height:1.15;font-size:min(13.5v
   background:var(--violet);color:#fff;font-size:20px;box-shadow:var(--shadow);opacity:0;pointer-events:none;
   transform:translateY(16px);transition:opacity .4s ease,transform .4s ease}
 #floatTop.show{opacity:1;pointer-events:auto;transform:none}
+
+
+/* ===== v6 learnings from reference source study ===== */
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:fixed;top:-80px;inset-inline-start:18px;z-index:300;background:#14101f;color:#fff;
+  padding:13px 24px;border-radius:999px;font-weight:800;transition:top .3s ease}
+.skip-link:focus{top:16px}
+#groundCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+body>*{position:relative;z-index:1}
+header{z-index:100}#intro{z-index:200}#mobileMenu{z-index:150}#toast{z-index:180}
+.contours{display:none}
+#home{background:radial-gradient(1100px 620px at 72% -10%,var(--bg2),transparent 65%),transparent}
+.dark-sec{background:rgba(18,13,43,.94)}
+#work{background:transparent}
+#projects{background:radial-gradient(900px 560px at 85% 0%,var(--tint,transparent),transparent 62%)}
+#education{background:transparent}
+footer{background:rgba(13,10,31,.97)}
+/* header tone follows section */
+#siteHeader[data-tone="night"] .logo .who b{color:#f2efff}
+#siteHeader[data-tone="night"] .logo .who small{color:#b3a9dd}
+#siteHeader[data-tone="night"]:not(.scrolled) .lang-btn,#siteHeader[data-tone="night"]:not(.scrolled) .icon-btn{
+  background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+#siteHeader[data-tone="night"]:not(.scrolled) .nav-pill{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+.nav-pill{isolation:isolate}
+.nav-blob{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:999px;background:var(--violet);
+  z-index:-1;transition:transform .45s cubic-bezier(.25,.9,.25,1),width .45s cubic-bezier(.25,.9,.25,1),opacity .3s ease;opacity:0}
+.nav-pill a.active{background:transparent;color:#fff}
+#peekRobot .bot-eyes{transition:transform .12s ease-out}
+/* theme sun/moon morph */
+#themeBtn .rays{transition:opacity .45s ease,transform .55s cubic-bezier(.25,.9,.25,1);transform-origin:12px 12px}
+#themeBtn .bite{transition:transform .55s cubic-bezier(.25,.9,.25,1)}
+html[data-theme="dark"] #themeBtn .rays{opacity:0;transform:rotate(50deg) scale(.55)}
+html[data-theme="light"] #themeBtn .bite{transform:translate(9px,-9px)}
+#siteHeader.scrolled[data-tone="night"] .bar{background:rgba(26,20,56,.88);border-color:rgba(242,239,255,.16)}
+#siteHeader.scrolled[data-tone="night"] .nav-pill a{color:#f2efff}
+#siteHeader.scrolled[data-tone="night"] .lang-btn,#siteHeader.scrolled[data-tone="night"] .icon-btn{
+  background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+/* hero name sheen layer via data-text */
+.hero-name .w1,.hero-name .w2{position:relative;display:inline-block}
+.hero-name .w1::after,.hero-name .w2::after{content:attr(data-text);position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 42%,rgba(154,107,255,.85) 50%,rgba(236,72,153,.75) 54%,transparent 62%);
+  background-size:260% 100%;background-position:var(--sheen,97%) 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none}
+@media (max-width:820px){.hero-name .w1,.hero-name .w2{display:block}}
+/* portrait canvas reveal */
+.portrait canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.portrait .robot{opacity:0 !important}
+/* intro canvas */
+#introCanvas{position:absolute;inset:0;width:100%;height:100%}
+/* skills also / see-it-in */
+.skill-also{margin-top:16px;color:var(--dark-muted);font-size:15px}
+.skill-see{margin-top:10px;font-size:15px;color:var(--dark-muted)}
+.skill-see a{color:#cdbfff;font-weight:800;min-height:44px;display:inline-flex;align-items:center}
+.skill-see a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.chip svg{width:16px;height:16px;flex:none;margin-inline-end:8px;opacity:.9}
+/* work canvas */
+#workCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* project cards palette system */
+.pcard{background:var(--bg-card);color:var(--fg);--shade:0}
+.pcard::after{content:"";position:absolute;inset:0;background:#05030f;opacity:var(--shade);
+  pointer-events:none;transition:opacity .2s linear;z-index:5}
+.pcard:nth-child(1),.pcard:nth-child(2),.pcard:nth-child(3){background:var(--bg-card)}
+.pcard .cat{color:color-mix(in srgb,var(--fg) 62%,transparent)}
+.pcard-text p{color:color-mix(in srgb,var(--fg) 84%,transparent)}
+.pcard-text .tech{color:color-mix(in srgb,var(--fg) 58%,transparent)}
+.pcard-text .links a,.pcard-text .links span{color:var(--fg)}
+.pcard-text .links a:hover{color:var(--accent)}
+.demo-tag{border-color:color-mix(in srgb,var(--fg) 42%,transparent);color:color-mix(in srgb,var(--fg) 88%,transparent)}
+.pcard-media{background:color-mix(in srgb,var(--fg) 7%,transparent);
+  border-top-color:color-mix(in srgb,var(--fg) 18%,transparent);
+  border-inline-start-color:color-mix(in srgb,var(--fg) 18%,transparent)}
+.illus-tag{color:color-mix(in srgb,var(--fg) 62%,transparent)}
+.pcard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-inline-end:clamp(22px,4vw,52px)}
+.pcard-head .cat{padding-top:clamp(18px,3vw,38px);text-align:end;flex:none}
+.pos-item{background:color-mix(in srgb,var(--fg) 10%,transparent);border-color:color-mix(in srgb,var(--fg) 24%,transparent);color:var(--fg)}
+.pos-item:hover{background:color-mix(in srgb,var(--fg) 18%,transparent)}
+.pos-item span{color:color-mix(in srgb,var(--fg) 72%,transparent)}
+.pos-cart{background:color-mix(in srgb,var(--bg-card) 72%,#000);border-color:color-mix(in srgb,var(--fg) 20%,transparent)}
+.pos-cart h4{color:color-mix(in srgb,var(--fg) 70%,transparent)}
+.pos-lines .empty,.pos-line .q{color:color-mix(in srgb,var(--fg) 60%,transparent)}
+.pos-total{border-top-color:color-mix(in srgb,var(--fg) 38%,transparent)}
+.pos-clear{border-color:color-mix(in srgb,var(--fg) 48%,transparent);color:var(--fg)}
+.role-switch{background:color-mix(in srgb,var(--bg-card) 70%,#000);border-color:color-mix(in srgb,var(--fg) 24%,transparent)}
+.role-switch button{color:color-mix(in srgb,var(--fg) 76%,transparent)}
+.role-switch button.on{background:var(--fg);color:var(--bg-card)}
+.branch-row{background:color-mix(in srgb,var(--fg) 9%,transparent);border-color:color-mix(in srgb,var(--fg) 20%,transparent)}
+.branch-row small,.branch-counter .lbl{color:color-mix(in srgb,var(--fg) 68%,transparent)}
+/* education segmented timeline */
+.edu-parts{display:flex;gap:10px;margin-top:36px}
+.edu-part{flex-grow:var(--grow,1)}
+.edu-blocks{display:flex;gap:6px}
+.edu-blocks i{flex:1;height:16px;border-radius:6px;background:var(--bg2);display:block}
+.edu-part.done .edu-blocks i{background:linear-gradient(90deg,var(--violet),var(--pink))}
+.edu-part span{display:block;margin-top:12px;color:var(--muted);font-weight:700;font-size:14px}
+.edu-part.done span{color:var(--violet)}
+/* footer giant two lines */
+.foot-name .w1,.foot-name .w2{display:block}
 
 /* responsive */
 @media (max-width:1100px){
@@ -469,27 +568,29 @@ html[lang="ar"] .foot-name{letter-spacing:0;line-height:1.15;font-size:min(13.5v
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main" data-i18n="skipContent">Skip to content</a>
+<canvas id="groundCanvas" aria-hidden="true"></canvas>
 
 <div id="intro" aria-hidden="true">
-  <div class="tiles" id="introTiles"></div>
+  <canvas id="introCanvas" aria-hidden="true"></canvas>
   <div class="mono"><span>GS</span></div>
   <button id="skipIntro" type="button" data-i18n="skip">Skip intro</button>
 </div>
 
-<header id="siteHeader">
+<header id="siteHeader" data-tone="paper">
   <div class="bar">
     <div id="peekRobot" aria-hidden="true">
       <svg viewBox="0 0 60 44"><rect x="8" y="10" width="44" height="34" rx="14" fill="#241a52" stroke="#9a6bff" stroke-width="2.5"/>
       <line x1="30" y1="10" x2="30" y2="2" stroke="#9a6bff" stroke-width="3" stroke-linecap="round"/>
       <circle cx="30" cy="3" r="3.5" fill="#ec4899"/>
-      <circle cx="21" cy="26" r="4" fill="#c4a8ff"/><circle cx="39" cy="26" r="4" fill="#c4a8ff"/>
+      <g class="bot-eyes" id="botEyes"><circle cx="21" cy="26" r="4" fill="#c4a8ff"/><circle cx="39" cy="26" r="4" fill="#c4a8ff"/></g>
       <path d="M22 36 Q30 41 38 36" stroke="#c4a8ff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
     </div>
     <a class="logo" href="#home" aria-label="Galal Shorbagy">
       <span class="gs">GS</span>
       <span class="who"><b data-i18n="name">Galal Shorbagy</b><small data-i18n="title">AI Student &amp; Web Developer</small></span>
     </a>
-    <nav class="nav-pill" aria-label="Main">
+    <nav class="nav-pill" id="navPill" aria-label="Main"><span class="nav-blob" id="navBlob" aria-hidden="true"></span>
       <a href="#about" data-nav="about" data-i18n="navAbout">About</a>
       <a href="#skills" data-nav="skills" data-i18n="navSkills">Skills</a>
       <a href="#projects" data-nav="projects" data-i18n="navWork">Work</a>
@@ -498,7 +599,7 @@ html[lang="ar"] .foot-name{letter-spacing:0;line-height:1.15;font-size:min(13.5v
     <div class="head-actions">
       <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">عربي</button>
       <button class="icon-btn" id="themeBtn" type="button" data-i18n-aria="themeAria" aria-label="Toggle theme">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="gsThemeMask"><rect width="24" height="24" fill="#fff"/><circle class="bite" cx="17" cy="7.5" r="6" fill="#000"/></mask></defs><circle cx="12" cy="12" r="5" fill="currentColor" mask="url(#gsThemeMask)"/><g class="rays" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg>
       </button>
       <a class="pill-btn pill-dark head-cta" href="#contact" data-i18n="startProject">Start a project</a>
       <button class="icon-btn" id="menuBtn" type="button" data-i18n-aria="menuAria" aria-label="Open menu" aria-expanded="false">
@@ -526,18 +627,19 @@ html[lang="ar"] .foot-name{letter-spacing:0;line-height:1.15;font-size:min(13.5v
   </div>
 </div>
 
-<main>
+<main id="main">
 <!-- HERO -->
-<section id="home">
+<section id="home" data-tone="paper" aria-label="Introduction">
   <div class="contours" data-contours="hero"></div>
   <div class="cursor-glow" id="heroGlow"></div>
   <div class="hero-inner" id="heroInner">
     <div class="hero-badge"><span class="dot"></span><span data-i18n="title">AI Student &amp; Web Developer</span></div>
-    <h1 class="hero-name" id="heroName"><span class="w1" data-i18n="name1">Galal</span> <span class="w2" data-i18n="name2">Shorbagy</span></h1>
+    <h1 class="hero-name" id="heroName"><span class="w1" data-text="Galal" data-i18n="name1">Galal</span> <span class="w2" data-text="Shorbagy" data-i18n="name2">Shorbagy</span></h1>
     <div class="portrait" id="portrait">
-      <img src="assets/portrait-human.png" alt="Galal Shorbagy" width="987" height="1180">
+      <img src="assets/portrait-human.png" alt="Galal Shorbagy" width="1024" height="1280" fetchpriority="high">
       <div class="blob-glow" id="blobGlow"></div>
-      <img class="robot" src="assets/portrait-robot.png" alt="" aria-hidden="true" width="987" height="1180">
+      <img class="robot" id="robotImg" src="assets/portrait-robot.png" alt="" aria-hidden="true" width="987" height="1180">
+      <canvas id="portraitCanvas" aria-hidden="true"></canvas>
     </div>
     <p class="hero-intro" data-i18n-html="heroIntro">First-year student at the <b>Faculty of Computers and Information</b>, AI Program, Zagazig National University. I build websites and business systems.</p>
     <div class="hero-ctas">
@@ -552,10 +654,10 @@ html[lang="ar"] .foot-name{letter-spacing:0;line-height:1.15;font-size:min(13.5v
 </svg>
 
 <!-- ABOUT -->
-<section id="about" class="dark-sec">
+<section id="about" class="dark-sec" data-tone="night" aria-labelledby="about-title">
   <div class="contours" data-contours="about"></div>
   <div class="wrap" style="position:relative">
-    <div class="sec-label reveal"><span data-i18n="navAbout">About</span></div>
+    <h2 class="sr" id="about-title" data-i18n="navAbout">About</h2><div class="sec-label reveal" aria-hidden="true"><span data-i18n="navAbout">About</span></div>
     <p class="about-big" id="aboutBig"></p>
     <div class="about-cols">
       <div class="reveal"><h3 data-i18n="colStudied">Studied</h3><p data-i18n-html="colStudiedBody"><b>Faculty of Computers and Information</b>, AI Program, Zagazig National University — first year.</p></div>
@@ -570,31 +672,39 @@ html[lang="ar"] .foot-name{letter-spacing:0;line-height:1.15;font-size:min(13.5v
 </section>
 
 <!-- SKILLS -->
-<section id="skills" class="dark-sec">
+<section id="skills" class="dark-sec" data-tone="night" aria-labelledby="skills-title">
   <div class="contours" data-contours="skills"></div>
   <div class="wrap" style="position:relative">
-    <div class="sec-label reveal"><span data-i18n="navSkills">Skills</span></div>
+    <div class="sec-label reveal"><span id="skills-title" data-i18n="navSkills">Skills</span></div>
     <div class="skills-grid">
       <div id="skillCats">
-        <article class="skill-cat active" data-panel="1" tabindex="0">
+        <article class="skill-cat active" data-layer="page" data-on="true" data-panel="1" tabindex="0">
           <h3 data-i18n="sk1t">Full Stack Web Developer</h3>
           <p data-i18n="sk1d">Complete websites from the interface people see to the server behind it.</p>
           <div class="chips" dir="ltr"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">Node.js</span></div>
+          <p class="skill-also" data-i18n="sk1also">Arabic / English layouts, responsive design</p>
+          <p class="skill-see"><span data-i18n="seeItIn">See it in</span> <a href="#project-ie">IE Company</a></p>
         </article>
-        <article class="skill-cat" data-panel="0" tabindex="0">
+        <article class="skill-cat" data-layer="api" data-on="false" data-panel="0" tabindex="0">
           <h3 data-i18n="sk2t">Systems</h3>
           <p data-i18n="sk2d">Day-to-day business systems that keep sales, branches and stock organised.</p>
           <div class="chips"><span class="chip" data-i18n="sk2c1">POS / Cashier Systems</span><span class="chip" data-i18n="sk2c2">Branch Management</span><span class="chip" data-i18n="sk2c3">Inventory</span><span class="chip" data-i18n="sk2c4">Reports &amp; Dashboards</span></div>
+          <p class="skill-also" data-i18n="sk2also">Sales, branches and stock in one place</p>
+          <p class="skill-see"><span data-i18n="seeItIn">See it in</span> <a href="#project-pos" data-i18n="p2title">Cashier (POS) System</a>, <a href="#project-branch" data-i18n="p3title">Branch Management System</a></p>
         </article>
-        <article class="skill-cat" data-panel="2" tabindex="0">
+        <article class="skill-cat" data-layer="data" data-on="false" data-panel="2" tabindex="0">
           <h3 data-i18n="sk3t">Database</h3>
           <p data-i18n="sk3d">Storing and organising the data behind websites and systems.</p>
           <div class="chips" dir="ltr"><span class="chip">MySQL</span><span class="chip">PostgreSQL</span><span class="chip">Firebase</span></div>
+          <p class="skill-also" data-i18n="sk3also">The data behind websites and systems</p>
+          <p class="skill-see"><span data-i18n="seeItIn">See it in</span> <a href="#project-branch" data-i18n="p3title">Branch Management System</a>, <a href="#project-pos" data-i18n="p2title">Cashier (POS) System</a></p>
         </article>
-        <article class="skill-cat" data-panel="1" tabindex="0">
+        <article class="skill-cat" data-layer="all" data-on="false" data-panel="1" tabindex="0">
           <h3 data-i18n="sk4t">Tools</h3>
           <p data-i18n="sk4d">The tools I design, build, test and ship with every day.</p>
           <div class="chips" dir="ltr"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">Figma</span><span class="chip">Postman</span></div>
+          <p class="skill-also" data-i18n="sk4also">Design, build, test and ship</p>
+          <p class="skill-see"><span data-i18n="seeItIn">See it in</span> <a href="#project-ie">IE Company</a></p>
         </article>
       </div>
       <div class="iso-sticky" aria-hidden="true">
@@ -633,24 +743,24 @@ html[lang="ar"] .foot-name{letter-spacing:0;line-height:1.15;font-size:min(13.5v
 </section>
 
 <!-- WORK zoom -->
-<section id="work" aria-hidden="true">
+<section id="work" data-tone="night" aria-hidden="true">
   <div class="work-sticky">
     <div class="contours" data-contours="work"></div>
+    <canvas id="workCanvas" aria-hidden="true"></canvas>
     <div class="work-word" id="workWord"><span data-i18n="workWord">WORK</span><span class="dot-end">.</span></div>
   </div>
 </section>
 
 <!-- PROJECTS -->
-<section id="projects">
+<section id="projects" data-tone="paper" aria-labelledby="work-title">
   <div class="contours" data-contours="projects"></div>
   <div class="wrap" style="position:relative">
     <div class="sec-label reveal"><span data-i18n="navWork">Work</span></div>
-    <h2 class="sec-title reveal" data-i18n="workTitle">Selected work</h2>
+    <h2 class="sec-title reveal" id="work-title" data-i18n="workTitle">Selected work</h2>
     <div class="cards" id="cards">
 
-      <article class="pcard" data-tint="rgba(109,61,240,.16)">
-        <div class="cat" data-i18n="p1cat">Company website · Live</div>
-        <h3>IE Company</h3>
+      <article class="pcard" id="project-ie" data-glow="#b7a2ff" style="--bg-card:#241a4d;--fg:#f4f1ff;--accent:#b7a2ff" data-tint="rgba(183,162,255,.30)">
+        <header class="pcard-head"><h3>IE Company</h3><p class="cat" data-i18n="p1cat">Company website · Live</p></header>
         <div class="pcard-body">
           <div class="pcard-text">
             <p data-i18n="p1desc">A bilingual company website for IE Company, with Arabic and English versions and dark and light themes. Approved by the client and live now.</p>
@@ -674,9 +784,8 @@ html[lang="ar"] .foot-name{letter-spacing:0;line-height:1.15;font-size:min(13.5v
         </div>
       </article>
 
-      <article class="pcard" data-tint="rgba(14,107,98,.18)">
-        <div class="cat" data-i18n="p2cat">Business system · Example</div>
-        <h3 class="long" data-i18n="p2title">Cashier (POS) System</h3>
+      <article class="pcard" id="project-pos" data-glow="#a5dbe9" style="--bg-card:#8ed2e3;--fg:#0d2530;--accent:#a5dbe9" data-tint="rgba(165,219,233,.42)">
+        <header class="pcard-head"><h3 class="long" data-i18n="p2title">Cashier (POS) System</h3><p class="cat" data-i18n="p2cat">Business system · Example</p></header>
         <div class="pcard-body">
           <div class="pcard-text">
             <span class="demo-tag" data-i18n="demoTag">System example — try it</span>
@@ -698,9 +807,8 @@ html[lang="ar"] .foot-name{letter-spacing:0;line-height:1.15;font-size:min(13.5v
         </div>
       </article>
 
-      <article class="pcard" data-tint="rgba(23,92,58,.18)">
-        <div class="cat" data-i18n="p3cat">Business system · Example</div>
-        <h3 class="long" data-i18n="p3title">Branch Management System</h3>
+      <article class="pcard" id="project-branch" data-glow="#a4d8ad" style="--bg-card:#12492f;--fg:#f1faf3;--accent:#a4d8ad" data-tint="rgba(164,216,173,.38)">
+        <header class="pcard-head"><h3 class="long" data-i18n="p3title">Branch Management System</h3><p class="cat" data-i18n="p3cat">Business system · Example</p></header>
         <div class="pcard-body">
           <div class="pcard-text">
             <span class="demo-tag" data-i18n="demoTag">System example — try it</span>
@@ -729,18 +837,18 @@ html[lang="ar"] .foot-name{letter-spacing:0;line-height:1.15;font-size:min(13.5v
 </section>
 
 <!-- EDUCATION -->
-<section id="education">
+<section id="education" data-tone="paper" aria-labelledby="education-title">
   <div class="contours" data-contours="edu"></div>
   <div class="wrap" style="position:relative">
-    <div class="sec-label reveal"><span data-i18n="navEdu">Education</span></div>
+    <div class="sec-label reveal"><span id="education-title" data-i18n="navEdu">Education</span></div>
     <div class="edu-wrap reveal">
       <div class="edu-card">
         <span class="edu-badge" data-i18n="eduBadge">University · AI Program</span>
         <h3 data-i18n="eduTitle">Faculty of Computers and Information — AI Program</h3>
         <p class="uni" data-i18n="eduUni">Zagazig National University</p>
-        <div class="timeline" id="eduTimeline">
-          <div class="track"><div class="fill"></div></div>
-          <div class="marks"><b data-i18n="eduNow">Year 1 — now</b><span data-i18n="eduOf">Year 1 of 4</span><span data-i18n="eduEnd">Year 4</span></div>
+        <div class="edu-parts" id="eduTimeline" role="img" data-i18n-aria="eduOf" aria-label="Year 1 of 4">
+          <div class="edu-part done" style="--grow:1"><div class="edu-blocks" aria-hidden="true"><i></i></div><span data-i18n="eduNow">Year 1 — now</span></div>
+          <div class="edu-part" style="--grow:3"><div class="edu-blocks" aria-hidden="true"><i></i><i></i><i></i></div><span data-i18n="eduRest">Three years to go</span></div>
         </div>
       </div>
     </div>
@@ -752,10 +860,10 @@ html[lang="ar"] .foot-name{letter-spacing:0;line-height:1.15;font-size:min(13.5v
 </svg>
 
 <!-- CONTACT -->
-<section id="contact" class="dark-sec">
+<section id="contact" class="dark-sec" data-tone="night" aria-labelledby="contact-title">
   <div class="contours" data-contours="contact"></div>
   <div class="wrap" style="position:relative">
-    <div class="sec-label reveal"><span data-i18n="navContact">Contact</span></div>
+    <h2 class="sr" id="contact-title" data-i18n="navContact">Contact</h2><div class="sec-label reveal" aria-hidden="true"><span data-i18n="navContact">Contact</span></div>
     <div class="contact-grid">
       <div class="reveal">
         <p class="sentence">
@@ -797,7 +905,7 @@ html[lang="ar"] .foot-name{letter-spacing:0;line-height:1.15;font-size:min(13.5v
 </section>
 </main>
 
-<footer>
+<footer data-tone="night">
   <div class="wrap">
     <div class="foot-top">
       <p class="where"><b data-i18n="name">Galal Shorbagy</b> · <span data-i18n="city">Kafr Saqr, Sharqia, Egypt</span></p>
@@ -810,7 +918,7 @@ html[lang="ar"] .foot-name{letter-spacing:0;line-height:1.15;font-size:min(13.5v
       </nav>
     </div>
   </div>
-  <div class="foot-name" aria-hidden="true"><span data-i18n="name1">Galal</span> <span data-i18n="name2">Shorbagy</span></div>
+  <div class="foot-name" aria-hidden="true"><span class="w1" data-i18n="name1">Galal</span><span class="w2" data-i18n="name2">Shorbagy</span></div>
 </footer>
 
 <button id="floatTop" type="button" data-i18n-aria="backTop" aria-label="Back to top">↑</button>
@@ -827,7 +935,7 @@ var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var finePointer=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 var I18N={
-en:{skip:'Skip intro',name:'Galal Shorbagy',name1:'Galal',name2:'Shorbagy',title:'AI Student & Web Developer',
+en:{skip:'Skip intro',skipContent:'Skip to content',seeItIn:'See it in',sk1also:'Arabic / English layouts, responsive design',sk2also:'Sales, branches and stock in one place',sk3also:'The data behind websites and systems',sk4also:'Design, build, test and ship',eduRest:'Three years to go',name:'Galal Shorbagy',name1:'Galal',name2:'Shorbagy',title:'AI Student & Web Developer',
 navAbout:'About',navSkills:'Skills',navWork:'Work',navEdu:'Education',navContact:'Contact',
 startProject:'Start a project',seeWork:'See my work',getInTouch:'Get in touch',
 themeAria:'Toggle theme',menuAria:'Open menu',closeAria:'Close menu',
@@ -866,7 +974,7 @@ city:'Kafr Saqr, Sharqia, Egypt',backTop:'Back to top ↑',
 msgSubject:'New project enquiry',
 products:[['Coffee',45],['Tea',25],['Sandwich',80],['Juice',50],['Cake',65],['Water',15]],
 branches:[['Branch 1',42,6850],['Branch 2',31,4920],['Branch 3',27,4110]]},
-ar:{skip:'تخطي المقدمة',name:'جلال الشوربجي',name1:'جلال',name2:'الشوربجي',title:'طالب ذكاء اصطناعي ومطوّر ويب',
+ar:{skip:'تخطي المقدمة',skipContent:'تخطي للمحتوى',seeItIn:'شوفها في',sk1also:'تخطيطات عربي / إنجليزي، تصميم متجاوب',sk2also:'المبيعات والفروع والمخزون في مكان واحد',sk3also:'البيانات اللي ورا المواقع والأنظمة',sk4also:'تصميم وبناء واختبار وتسليم',eduRest:'فاضل ثلاث سنين',name:'جلال الشوربجي',name1:'جلال',name2:'الشوربجي',title:'طالب ذكاء اصطناعي ومطوّر ويب',
 navAbout:'نبذة',navSkills:'المهارات',navWork:'الأعمال',navEdu:'التعليم',navContact:'تواصل',
 startProject:'ابدأ مشروع',seeWork:'شوف شغلي',getInTouch:'كلّمني',
 themeAria:'تبديل المظهر',menuAria:'فتح القائمة',closeAria:'إغلاق القائمة',
@@ -932,16 +1040,38 @@ $$('[data-contours]').forEach(function(el,idx){
   var intro=$('#intro');if(!intro)return;
   if(document.documentElement.classList.contains('no-intro')||reduced){intro.remove();return;}
   try{sessionStorage.setItem('gs-intro','1')}catch(e){}
-  var tiles=$('#introTiles'),html='',r,c;
-  for(r=0;r<6;r++)for(c=0;c<10;c++)
-    html+='<div class="tile" style="--d:'+((Math.abs(c-4.5)+Math.abs(r-2.5))*.055).toFixed(3)+'s"></div>';
-  tiles.innerHTML=html;
+  var cv=$('#introCanvas'),ctx=cv.getContext('2d'),t0=performance.now(),introDone=false;
+  function sizeIntro(){cv.width=innerWidth;cv.height=innerHeight}
+  sizeIntro();addEventListener('resize',sizeIntro);
+  function cube(x,y,s2,shade){
+    var h=s2*.5;
+    ctx.beginPath();ctx.moveTo(x,y-h);ctx.lineTo(x+s2,y-h*.5);ctx.lineTo(x,y);ctx.lineTo(x-s2,y-h*.5);ctx.closePath();
+    ctx.fillStyle='rgba(154,107,255,'+(.28+shade*.3)+')';ctx.fill();
+    ctx.beginPath();ctx.moveTo(x-s2,y-h*.5);ctx.lineTo(x,y);ctx.lineTo(x,y+s2);ctx.lineTo(x-s2,y+s2*.5);ctx.closePath();
+    ctx.fillStyle='rgba(59,29,153,'+(.5+shade*.3)+')';ctx.fill();
+    ctx.beginPath();ctx.moveTo(x+s2,y-h*.5);ctx.lineTo(x,y);ctx.lineTo(x,y+s2);ctx.lineTo(x+s2,y+s2*.5);ctx.closePath();
+    ctx.fillStyle='rgba(109,61,240,'+(.42+shade*.3)+')';ctx.fill();
+  }
+  (function drawIntro(now){
+    if(introDone||!cv.parentNode)return;
+    var k=Math.min(1,(now-t0)/1700),e=1-Math.pow(1-k,3);
+    ctx.clearRect(0,0,cv.width,cv.height);
+    var cols=12,rows=7,s2=Math.min(cv.width/cols,cv.height/rows)*.62;
+    for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
+      var cx=(c+.5)*(cv.width/cols),cy=(r+.5)*(cv.height/rows);
+      var d=Math.hypot(c-(cols-1)/2,r-(rows-1)/2)/7;
+      var local=Math.max(0,Math.min(1,e*1.5-d*.55));
+      var drop=(1-local)*-160,scale=.25+.75*local;
+      cube(cx,cy+drop,s2*scale,local);
+    }
+    if(k<1)requestAnimationFrame(drawIntro);
+  })(t0);
   var done=false;
-  function finish(){if(done)return;done=true;intro.classList.add('done');
+  function finish(){if(done)return;done=true;introDone=true;intro.classList.add('done');
     setTimeout(function(){intro.remove()},1150);}
   $('#skipIntro').addEventListener('click',finish);
   setTimeout(finish,2400);
-  setTimeout(function(){if(intro.parentNode)intro.remove()},4200); /* safety */
+  setTimeout(function(){if(intro.parentNode)intro.remove()},7000); /* safety */
 })();
 
 /* ---------- language ---------- */
@@ -961,7 +1091,8 @@ function applyLang(l,persist){
   $$('[data-i18n-aria]').forEach(function(el){el.setAttribute('aria-label',t(el.dataset.i18nAria))});
   $('#langBtn').textContent=l==='ar'?'EN':'عربي';
   $('#mmLangBtn').textContent=l==='ar'?'EN':'عربي';
-  buildAboutWords();renderPos();renderBranches(false);onScroll();
+  $$('.hero-name .w1,.hero-name .w2').forEach(function(el){el.dataset.text=el.textContent});
+  buildAboutWords();renderPos();renderBranches(false);onScroll();requestAnimationFrame(moveNavBlob);
   if(persist){try{localStorage.setItem('gs-lang',l)}catch(e){}}
 }
 $('#langBtn').addEventListener('click',function(){applyLang(lang==='ar'?'en':'ar',true)});
@@ -972,7 +1103,7 @@ $('#themeBtn').addEventListener('click',function(){
   var next=document.documentElement.dataset.theme==='dark'?'light':'dark';
   document.documentElement.classList.add('theming');
   document.documentElement.dataset.theme=next;
-  try{localStorage.setItem('gs-theme',next)}catch(e){}
+  try{localStorage.setItem('gs-theme',next)}catch(e){} if(typeof drawGround==='function')drawGround();
   setTimeout(function(){document.documentElement.classList.remove('theming')},850);
 });
 
@@ -1070,7 +1201,7 @@ $('#copyEmail').addEventListener('click',function(){
 /* ---------- skills iso panels ---------- */
 var isoPanels=$$('.iso-panel'),skillCats=$$('.skill-cat');
 function setSkill(idx){
-  skillCats.forEach(function(c,i){c.classList.toggle('active',i===idx)});
+  skillCats.forEach(function(c,i){c.classList.toggle('active',i===idx);c.dataset.on=i===idx?'true':'false'});
   var activePanel=parseInt(skillCats[idx].dataset.panel,10);
   isoPanels.forEach(function(p,i){
     var base='translate(-50%,-50%) rotateX(55deg) rotateZ(-35deg)';
@@ -1103,8 +1234,30 @@ if(finePointer&&!reduced){
 /* ---------- hero pointer: contours glow, name sheen, robot blob ---------- */
 var portrait=$('#portrait'),hero=$('#home'),glow=$('#heroGlow'),blob=$('#blobGlow');
 var target={x:.55,y:.27},current={x:.55,y:.27},revealing=false,rafId=null;
+var pCanvas=$('#portraitCanvas'),pCtx=pCanvas?pCanvas.getContext('2d'):null,robotImg=$('#robotImg');
+function drawPortraitBlob(){
+  if(!pCtx||!robotImg||!robotImg.complete||!robotImg.naturalWidth)return;
+  var w=portrait.clientWidth,h=portrait.clientHeight;
+  if(pCanvas.width!==w*2){pCanvas.width=w*2;pCanvas.height=h*2}
+  pCtx.clearRect(0,0,pCanvas.width,pCanvas.height);
+  if(!revealing)return;
+  var cx=current.x*pCanvas.width,cy=current.y*pCanvas.height;
+  var rx=pCanvas.width*.088,ry=pCanvas.height*.082,now=performance.now()/1000;
+  pCtx.save();
+  pCtx.beginPath();
+  for(var i=0;i<=40;i++){var a=i/40*Math.PI*2;
+    var wob=1+.16*Math.sin(a*3+now*2.2)+.1*Math.sin(a*5-now*1.7);
+    var x=cx+Math.cos(a)*rx*wob,y=cy+Math.sin(a)*ry*wob;
+    if(i===0)pCtx.moveTo(x,y);else pCtx.lineTo(x,y);}
+  pCtx.closePath();
+  pCtx.shadowColor='rgba(236,72,153,.9)';pCtx.shadowBlur=24;
+  pCtx.clip();
+  pCtx.drawImage(robotImg,0,0,pCanvas.width,pCanvas.height);
+  pCtx.restore();
+}
 function blobLoop(){
   current.x+=(target.x-current.x)*.14;current.y+=(target.y-current.y)*.14;
+  drawPortraitBlob();
   portrait.style.setProperty('--rx',(current.x*100).toFixed(2)+'%');
   portrait.style.setProperty('--ry',(current.y*100).toFixed(2)+'%');
   blob.style.left=(current.x*100)+'%';blob.style.top=(current.y*100)+'%';
@@ -1183,10 +1336,11 @@ function onScroll(){
     if(next){
       var nr=next.getBoundingClientRect(),cr=card.getBoundingClientRect();
       var p=clamp01((vh*.92-nr.top)/(vh*.75));
-      card.style.transform='scale('+(1-.03*p).toFixed(4)+')';
-      card.style.filter='brightness('+(1-.32*p).toFixed(3)+') saturate('+(1-.45*p).toFixed(3)+')';
+      card.style.transform='rotateX('+(-5*p).toFixed(2)+'deg) scale('+(1-.07*p).toFixed(4)+')';
+      card.style.setProperty('--shade',(0.42*p).toFixed(3));
+      card.style.filter='saturate('+(1-.35*p).toFixed(3)+')';
       if(nr.top<vh*.62)activeCard=i+1;
-    }else{card.style.transform='';card.style.filter='';}
+    }else{card.style.transform='';card.style.filter='';card.style.setProperty('--shade','0');}
   });
   var pr2=projectsSec.getBoundingClientRect();
   if(pr2.top<vh&&pr2.bottom>0)
@@ -1250,6 +1404,99 @@ if(!reduced&&typeof gsap!=='undefined'){
     gsap.from('.hero-ctas .pill-btn',{y:30,opacity:0,duration:.9,stagger:.12,ease:'power3.out',delay:.55});
   }catch(e){}
 }
+
+
+/* ---------- v6: ground contour canvas (fixed, cursor-reactive, tone-aware) ---------- */
+var ground=$('#groundCanvas'),gCtx=ground?ground.getContext('2d'):null;
+var mouse={x:innerWidth/2,y:innerHeight/2},groundTone='paper',groundQueued=false;
+function sizeGround(){if(!ground)return;var d=Math.min(1.5,devicePixelRatio||1);
+  ground.width=innerWidth*d;ground.height=innerHeight*d;ground.style.width=innerWidth+'px';ground.style.height=innerHeight+'px';
+  gCtx.setTransform(d,0,0,d,0,0);drawGround();}
+function drawGround(){
+  if(!gCtx)return;
+  var dark=document.documentElement.dataset.theme==='dark'||groundTone==='night';
+  gCtx.clearRect(0,0,innerWidth,innerHeight);
+  gCtx.fillStyle=document.documentElement.dataset.theme==='dark'?'#0d0a1f':(groundTone==='night'?'#120d2b':'#e9e7f1');
+  gCtx.fillRect(0,0,innerWidth,innerHeight);
+  var centers=[[.18,.3,1],[.86,.72,2],[.62,.12,3]];
+  centers.forEach(function(cn){
+    for(var i=0;i<9;i++){
+      var r=70+i*72,cx=cn[0]*innerWidth,cy=cn[1]*innerHeight;
+      var dist=Math.hypot(mouse.x-cx,mouse.y-cy);
+      var glow=Math.max(0,1-dist/720);
+      gCtx.beginPath();
+      for(var j=0;j<=44;j++){var a=j/44*Math.PI*2;
+        var wob=1+.09*Math.sin(a*3+cn[2]*1.7+i*.35)+.05*Math.sin(a*5+cn[2]);
+        var x=cx+Math.cos(a)*r*1.35*wob,y=cy+Math.sin(a)*r*wob;
+        if(j===0)gCtx.moveTo(x,y);else gCtx.lineTo(x,y);}
+      gCtx.closePath();
+      gCtx.strokeStyle=dark?'rgba(154,107,255,'+(.04+glow*.22)+')':'rgba(109,61,240,'+(.045+glow*.24)+')';
+      gCtx.lineWidth=1.1+glow*1.1;gCtx.stroke();
+    }
+  });
+  var rg=gCtx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,330);
+  rg.addColorStop(0,'rgba(154,107,255,.20)');rg.addColorStop(.55,'rgba(236,72,153,.07)');rg.addColorStop(1,'rgba(236,72,153,0)');
+  gCtx.fillStyle=rg;gCtx.fillRect(0,0,innerWidth,innerHeight);
+}
+function queueGround(){if(groundQueued||reduced)return;groundQueued=true;
+  requestAnimationFrame(function(){groundQueued=false;drawGround();drawWorkCanvas();});}
+addEventListener('resize',sizeGround);
+if(finePointer)addEventListener('pointermove',function(e){
+  mouse.x=e.clientX;mouse.y=e.clientY;queueGround();
+  var eyes=$('#botEyes');
+  if(eyes){var r=peek.getBoundingClientRect();
+    var dx=Math.max(-2.6,Math.min(2.6,(e.clientX-(r.left+r.width/2))/220));
+    var dy=Math.max(-1.6,Math.min(1.6,(e.clientY-(r.top+r.height/2))/220));
+    eyes.style.transform='translate('+dx.toFixed(2)+'px,'+dy.toFixed(2)+'px)';}
+},{passive:true});
+/* section tone -> ground + header */
+function updateTone(){
+  var mid=innerHeight*.32,tone='paper';
+  $$('[data-tone]').forEach(function(el){
+    if(el===header)return;var r=el.getBoundingClientRect();
+    if(r.top<=mid&&r.bottom>=mid)tone=el.dataset.tone;});
+  if(tone!==groundTone){groundTone=tone;header.dataset.tone=tone;drawGround();}
+  else header.dataset.tone=tone;
+}
+/* sliding nav blob */
+function moveNavBlob(){
+  var blob=$('#navBlob'),active=$('.nav-pill a.active'),pill=$('#navPill');
+  if(!blob||!pill)return;
+  if(!active||pill.offsetParent===null){blob.style.opacity='0';return;}
+  blob.style.width=active.offsetWidth+'px';
+  blob.style.transform='translateX('+active.offsetLeft+'px)';
+  blob.style.opacity='1';
+}
+/* WORK zoom canvas rings */
+var workCanvas=$('#workCanvas'),wCtx=workCanvas?workCanvas.getContext('2d'):null;
+function drawWorkCanvas(){
+  if(!wCtx)return;
+  var r=workCanvas.getBoundingClientRect();
+  if(r.bottom<0||r.top>innerHeight)return;
+  var d=Math.min(1.5,devicePixelRatio||1);
+  if(workCanvas.width!==Math.round(r.width*d)){workCanvas.width=r.width*d;workCanvas.height=r.height*d;}
+  wCtx.setTransform(d,0,0,d,0,0);
+  wCtx.clearRect(0,0,r.width,r.height);
+  var wp=parseFloat(getComputedStyle(workWord).getPropertyValue('--wz'))||1;
+  for(var i=0;i<7;i++){
+    wCtx.beginPath();
+    wCtx.ellipse(r.width/2,r.height/2,(120+i*95)*Math.min(2.4,wp*.55),(70+i*58)*Math.min(2.4,wp*.55),-.35,0,Math.PI*2);
+    wCtx.strokeStyle='rgba(154,107,255,'+(.22-i*.024)+')';wCtx.lineWidth=1.2;wCtx.stroke();
+  }
+}
+/* monochrome chip icons (generic geometric marks) */
+$$('.chip').forEach(function(chip,i){
+  var shapes=['<path d="M8 5 3 12l5 7M16 5l5 7-5 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+    '<rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+    '<circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/>',
+    '<path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+    '<path d="M5 19 19 5M9 5h10v10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'];
+  chip.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true">'+shapes[i%shapes.length]+'</svg>');
+});
+var _onScroll=onScroll;
+onScroll=function(){_onScroll();updateTone();moveNavBlob();queueGround();};
+window.addEventListener('scroll',function(){requestAnimationFrame(updateTone)},{passive:true});
+sizeGround();updateTone();
 
 /* init */
 applyLang(lang,false);
