@@ -18,8 +18,8 @@
 <meta name="twitter:description" content="First-year Faculty of Computers and Information student (AI Program) at Zagazig National University, building full-stack websites and business systems.">
 <meta name="twitter:image" content="assets/portrait-human.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20role%3D%22img%22%20aria-label%3D%22GS%22%3E%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%20%20%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2262%22%20height%3D%2262%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%230a0a0a%22%20stroke-opacity%3D%22.14%22%2F%3E%20%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%230a0a0a%22%20stroke-width%3D%224.6%22%20stroke-linecap%3D%22round%22%3E%20%20%20%20%3Cpath%20d%3D%22M37%2021.5A13.5%2013.5%200%201%200%2037%2042.5V33H27%22%2F%3E%20%20%20%20%3Cpath%20d%3D%22M50%2023.5c-2.2-3.4-9.5-3.8-11%20.4-1.3%203.7%202.4%205.4%206%206.6%203.9%201.3%206.8%202.9%205.7%206.7-1.2%204.2-9.3%204.4-12%20.6%22%2F%3E%20%20%3C%2Fg%3E%3C%2Fsvg%3E">
-<link rel="preload" as="image" href="assets/portrait-human.png" fetchpriority="high">
-<link rel="preload" as="image" href="assets/portrait-robot.png">
+<link rel="preload" as="image" type="image/webp" href="assets/portrait-human.webp" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="assets/portrait-robot.webp">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Galal Shorbagy","alternateName":"جلال الشوربجي",
 "jobTitle":"AI Student & Web Developer","email":"mailto:galalfr3on@gmail.com",
@@ -75,8 +75,6 @@ img{max-width:100%;display:block}
 .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(20px,4vw,48px)}
 h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:-.03em;line-height:1.02}
 html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{letter-spacing:0;line-height:1.3}
-
-/* intro */
 #intro{position:fixed;inset:0;z-index:200;background:var(--dark2);overflow:hidden}
 #intro .tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(6,1fr)}
 #intro .tile{background:linear-gradient(145deg,#1c1c1c,#0c0c0c);border:1px solid rgba(128,128,128,.14);
@@ -92,8 +90,6 @@ html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{letter-spacing:0;line-h
   border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);color:#ffffff;
   font-weight:700;font-size:15px;backdrop-filter:blur(8px)}
 #skipIntro:hover{background:rgba(255,255,255,.22)}
-
-/* header */
 #siteHeader{position:fixed;top:0;inset-inline:0;z-index:100;padding:24px clamp(14px,3vw,36px)}
 .bar{position:relative;max-width:1400px;margin-inline:auto;display:flex;align-items:center;gap:18px;
   padding:10px 14px;border-radius:999px;border:1px solid transparent;
@@ -135,8 +131,6 @@ html[data-theme="dark"] .pill-dark{background:#f1f1f1;color:#121212}
   opacity:0;transform:translateY(16px);transition:opacity .4s ease,transform .4s ease;z-index:2}
 #siteHeader.scrolled #peekRobot{opacity:1;transform:translateY(0)}
 #peekRobot svg{width:100%;height:100%;overflow:visible}
-
-/* mobile menu */
 #mobileMenu{position:fixed;inset:0;z-index:150;background:var(--dark2);color:#ffffff;display:flex;flex-direction:column;
   padding:26px clamp(20px,6vw,44px) 40px;visibility:hidden;opacity:0;transition:opacity .45s ease,visibility .45s}
 #mobileMenu.open{visibility:visible;opacity:1}
@@ -147,8 +141,6 @@ html[lang="ar"] #mobileMenu nav a{letter-spacing:0}
 #mobileMenu nav a:hover{color:var(--accent2)}
 #mobileMenu .mm-foot{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap}
 #closeMenu{min-width:52px;min-height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:#ffffff;font-size:20px}
-
-/* contours / glow */
 .contours{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:var(--accent)}
 .contours svg{width:100%;height:100%}
 .contours path{fill:none;stroke:currentColor;stroke-width:1.1;opacity:.15}
@@ -156,8 +148,6 @@ html[lang="ar"] #mobileMenu nav a{letter-spacing:0}
   background:radial-gradient(circle,rgba(190,190,190,.30),rgba(160,160,160,.12) 42%,transparent 68%);
   transform:translate(-50%,-50%);transition:opacity .5s ease;mix-blend-mode:screen}
 .cursor-glow.on{opacity:1}
-
-/* hero */
 #home{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;
   background:radial-gradient(1100px 620px at 72% -10%,var(--bg2),transparent 65%),var(--bg)}
 .hero-inner{position:relative;flex:1;width:100%;max-width:1500px;margin-inline:auto}
@@ -193,8 +183,6 @@ html[lang="ar"] .hero-name{letter-spacing:0;font-size:min(12.5vw,185px);line-hei
 .hero-ctas .pill-btn:hover .arr{transform:translateX(4px)}
 html[dir="rtl"] .hero-ctas .arr{transform:scaleX(-1)}
 html[dir="rtl"] .hero-ctas .pill-btn:hover .arr{transform:scaleX(-1) translateX(4px)}
-
-/* sections common */
 section{position:relative}
 .sec-label{display:flex;align-items:center;gap:16px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
 html[lang="ar"] .sec-label{letter-spacing:0;font-size:15px}
@@ -203,8 +191,6 @@ html[lang="ar"] .sec-label{letter-spacing:0;font-size:15px}
 .reveal.in{opacity:1;transform:none}
 .wave{display:block;width:100%;height:clamp(40px,6vw,84px);margin-bottom:-1px}
 .wave path{fill:var(--dark)}
-
-/* about + skills + contact dark */
 .dark-sec{background:var(--dark);color:var(--dark-ink);overflow:clip}
 .dark-sec .contours{color:var(--accent2)}
 .dark-sec .contours path{opacity:.12}
@@ -221,8 +207,6 @@ html[lang="ar"] .about-cols h3{letter-spacing:0;font-size:16px}
 .about-cols p b{color:#ffffff}
 .about-btns{display:flex;flex-direction:column;gap:14px}
 .about-btns .pill-btn{min-width:220px;justify-content:space-between}
-
-/* skills */
 #skills{padding:clamp(70px,9vw,120px) 0 clamp(90px,11vw,140px)}
 #skills .sec-label{color:var(--accent2)}
 .skills-grid{margin-top:20px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,5vw,80px)}
@@ -262,16 +246,12 @@ html[lang="ar"] .about-cols h3{letter-spacing:0;font-size:16px}
 .db-table{width:100%;border-collapse:collapse;font-size:12.5px;color:#e2e2e2}
 .db-table th,.db-table td{padding:13px 12px;border-bottom:1px solid rgba(180,180,180,.22);text-align:start}
 .db-table th{color:var(--accent2);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-
-/* WORK zoom */
 #work{background:var(--dark2);height:260vh}
 .work-sticky{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
 .work-word{font-family:var(--font-display);font-size:min(24vw,340px);font-weight:800;letter-spacing:-.04em;color:#ffffff;line-height:1;
   transform:scale(var(--wz,1));opacity:var(--wo,1);will-change:transform,opacity;white-space:nowrap}
 html[lang="ar"] .work-word{letter-spacing:0}
 .work-word .dot-end{color:var(--accent2)}
-
-/* projects */
 #projects{padding:clamp(80px,10vw,130px) 0 clamp(90px,11vw,150px);overflow:clip;
   background:radial-gradient(900px 560px at 85% 0%,var(--tint,transparent),transparent 62%),var(--bg);
   transition:background .8s ease}
@@ -302,7 +282,6 @@ html[lang="ar"] .demo-tag{letter-spacing:0;font-size:13.5px}
 .pcard-media{align-self:stretch;border-start-start-radius:24px;background:rgba(255,255,255,.07);
   border-top:1px solid rgba(255,255,255,.16);border-inline-start:1px solid rgba(255,255,255,.16);
   padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;min-height:340px}
-/* drawn browser mock (IE) */
 .browser{flex:1;background:#f5f5f5;border-radius:16px;overflow:hidden;color:#151515;display:flex;flex-direction:column;
   box-shadow:0 30px 60px -24px rgba(0,0,0,.5)}
 .browser .b-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#e7e7e7;border-bottom:1px solid #d3d3d3}
@@ -322,7 +301,6 @@ html[lang="ar"] .demo-tag{letter-spacing:0;font-size:13.5px}
 .browser .b-cards div{height:74px;border-radius:14px;background:linear-gradient(150deg,#dfdfdf,#c9c9c9)}
 .browser .b-cards div:nth-child(2){background:linear-gradient(150deg,#262626,#545454)}
 .illus-tag{margin-top:14px;align-self:flex-start;font-size:12.5px;font-weight:700;color:rgba(255,255,255,.6)}
-/* POS demo */
 .pos{flex:1;display:grid;grid-template-columns:1.15fr .85fr;gap:18px;min-height:0}
 .pos-products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-content:start}
 .pos-item{min-height:76px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
@@ -344,7 +322,6 @@ html[lang="ar"] .pos-cart h4{letter-spacing:0;font-size:15px}
   display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:800}
 .pos-clear{margin-top:14px;min-height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.45);color:#ffffff;font-weight:800}
 .pos-clear:hover{background:rgba(255,255,255,.14)}
-/* branch demo */
 .branch-demo{flex:1;display:flex;flex-direction:column;gap:18px}
 .role-switch{display:inline-flex;align-self:flex-start;padding:6px;border-radius:999px;background:rgba(0,0,0,.3);
   border:1px solid rgba(255,255,255,.22);gap:4px}
@@ -361,8 +338,6 @@ html[lang="ar"] .pos-cart h4{letter-spacing:0;font-size:15px}
 .branch-counter{margin-top:auto;display:flex;align-items:baseline;gap:16px;padding-top:8px}
 .branch-counter .num{font-size:clamp(48px,6vw,76px);font-weight:800;letter-spacing:-.03em;line-height:1}
 .branch-counter .lbl{color:rgba(255,255,255,.75);font-weight:700;font-size:16px}
-
-/* education */
 #education{padding:clamp(80px,10vw,130px) 0}
 #education .sec-label{color:var(--accent)}
 .edu-wrap{position:relative;margin-top:clamp(40px,5vw,64px);max-width:920px}
@@ -383,8 +358,6 @@ html[lang="ar"] .edu-badge{letter-spacing:0;font-size:14px}
 .timeline.in .fill{width:25%}
 .timeline .marks{display:flex;justify-content:space-between;margin-top:12px;color:var(--muted);font-weight:700;font-size:14px}
 .timeline .marks b{color:var(--accent)}
-
-/* contact */
 #contact{padding:clamp(80px,10vw,130px) 0 clamp(70px,9vw,110px)}
 #contact .sec-label{color:var(--accent2)}
 .contact-grid{margin-top:clamp(36px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
@@ -417,8 +390,6 @@ html[lang="ar"] .contact-side h3{letter-spacing:0;font-size:16px}
 .social-list a:hover{color:var(--accent2);padding-inline-start:12px}
 .social-list a{transition:color .3s ease,padding .3s ease}
 .social-list .handle{color:var(--dark-muted);font-weight:600;direction:ltr;unicode-bidi:embed}
-
-/* footer */
 footer{background:var(--dark2);color:#ffffff;overflow:hidden;padding-top:clamp(50px,7vw,80px)}
 .foot-top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-bottom:34px}
 .foot-top .where{font-weight:700;color:var(--dark-muted);font-size:16px}
@@ -441,9 +412,6 @@ html[lang="ar"] .foot-name{letter-spacing:0;line-height:1.15;font-size:min(11.5v
   background:var(--accent);color:#ffffff;font-size:20px;box-shadow:var(--shadow);opacity:0;pointer-events:none;
   transform:translateY(16px);transition:opacity .4s ease,transform .4s ease}
 #floatTop.show{opacity:1;pointer-events:auto;transform:none}
-
-
-/* ===== v6 learnings from reference source study ===== */
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .skip-link{position:fixed;top:-80px;inset-inline-start:18px;z-index:300;background:#121212;color:#ffffff;
   padding:13px 24px;border-radius:999px;font-weight:800;transition:top .3s ease}
@@ -458,7 +426,6 @@ header{z-index:100}#intro{z-index:200}#mobileMenu{z-index:150}#toast{z-index:180
 #projects{background:radial-gradient(900px 560px at 85% 0%,var(--tint,transparent),transparent 62%)}
 #education{background:transparent}
 footer{background:rgba(12,12,12,.97)}
-/* header tone follows section */
 #siteHeader[data-tone="night"] .logo .who b{color:#f1f1f1}
 #siteHeader[data-tone="night"] .logo .who small{color:#afafaf}
 #siteHeader[data-tone="night"]:not(.scrolled) .lang-btn,#siteHeader[data-tone="night"]:not(.scrolled) .icon-btn{
@@ -469,7 +436,6 @@ footer{background:rgba(12,12,12,.97)}
   z-index:-1;transition:transform .45s cubic-bezier(.25,.9,.25,1),width .45s cubic-bezier(.25,.9,.25,1),opacity .3s ease;opacity:0}
 .nav-pill a.active{background:transparent;color:#ffffff}
 #peekRobot .bot-eyes{transition:transform .12s ease-out}
-/* theme sun/moon morph */
 #themeBtn .rays{transition:opacity .45s ease,transform .55s cubic-bezier(.25,.9,.25,1);transform-origin:12px 12px}
 #themeBtn .bite{transition:transform .55s cubic-bezier(.25,.9,.25,1)}
 html[data-theme="dark"] #themeBtn .rays{opacity:0;transform:rotate(50deg) scale(.55)}
@@ -478,27 +444,21 @@ html[data-theme="light"] #themeBtn .bite{transform:translate(9px,-9px)}
 #siteHeader.scrolled[data-tone="night"] .nav-pill a{color:#f1f1f1}
 #siteHeader.scrolled[data-tone="night"] .lang-btn,#siteHeader.scrolled[data-tone="night"] .icon-btn{
   background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#ffffff}
-/* hero name sheen layer via data-text */
 .hero-name .w1,.hero-name .w2{position:relative;display:inline-block}
 .hero-name .w1::after,.hero-name .w2::after{content:attr(data-text);position:absolute;inset:0;
   background:linear-gradient(100deg,transparent 42%,rgba(128,128,128,.85) 50%,rgba(113,113,113,.75) 54%,transparent 62%);
   background-size:260% 100%;background-position:var(--sheen,97%) 0;
   -webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none}
 @media (max-width:820px){.hero-name .w1,.hero-name .w2{display:block}}
-/* portrait canvas reveal */
 .portrait canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .portrait .robot{opacity:0 !important}
-/* intro canvas */
 #introCanvas{position:absolute;inset:0;width:100%;height:100%}
-/* skills also / see-it-in */
 .skill-also{margin-top:16px;color:var(--dark-muted);font-size:15px}
 .skill-see{margin-top:10px;font-size:15px;color:var(--dark-muted)}
 .skill-see a{color:#c7c7c7;font-weight:800;min-height:44px;display:inline-flex;align-items:center}
 .skill-see a:hover{color:#ffffff;text-decoration:underline;text-underline-offset:4px}
 .chip svg{width:16px;height:16px;flex:none;margin-inline-end:8px;opacity:.9}
-/* work canvas */
 #workCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-/* project cards palette system */
 .pcard{background:var(--bg-card);color:var(--fg);--shade:0}
 .pcard::after{content:"";position:absolute;inset:0;background:#040404;opacity:var(--shade);
   pointer-events:none;transition:opacity .2s linear;z-index:5}
@@ -528,7 +488,6 @@ html[data-theme="light"] #themeBtn .bite{transform:translate(9px,-9px)}
 .role-switch button.on{background:var(--fg);color:var(--bg-card)}
 .branch-row{background:color-mix(in srgb,var(--fg) 9%,transparent);border-color:color-mix(in srgb,var(--fg) 20%,transparent)}
 .branch-row small,.branch-counter .lbl{color:color-mix(in srgb,var(--fg) 68%,transparent)}
-/* education segmented timeline */
 .edu-parts{display:flex;gap:10px;margin-top:36px}
 .edu-part{flex-grow:var(--grow,1)}
 .edu-blocks{display:flex;gap:6px}
@@ -536,10 +495,7 @@ html[data-theme="light"] #themeBtn .bite{transform:translate(9px,-9px)}
 .edu-part.done .edu-blocks i{background:linear-gradient(90deg,var(--accent),var(--glow2))}
 .edu-part span{display:block;margin-top:12px;color:var(--muted);font-weight:700;font-size:14px}
 .edu-part.done span{color:var(--accent)}
-/* footer giant two lines */
 .foot-name .w1,.foot-name .w2{display:block}
-
-/* responsive */
 @media (max-width:1100px){
   .nav-pill{display:none}
   #menuBtn{display:grid}
@@ -587,8 +543,6 @@ html[data-theme="light"] #themeBtn .bite{transform:translate(9px,-9px)}
   .work-sticky{position:relative;height:60vh}
   .about-big .w{color:#ffffff}
 }
-
-/* v7 motion smoothness: single lerped ticker owns transforms/opacity */
 html{scroll-behavior:auto}
 .iso-panel{transition:none;will-change:transform,opacity}
 .iso-parallax{transition:none;will-change:transform}
@@ -605,18 +559,13 @@ html{scroll-behavior:auto}
   box-shadow:0 0 12px rgba(128,128,128,.85),0 0 4px rgba(113,113,113,.7);
   transform:scaleX(0);transform-origin:0 50%}
 html[dir="rtl"] #scrollProgress{transform-origin:100% 50%}
-
-/* v8 defect fixes: mobile card category, mobile WORK fit, WORK->projects gap */
 #work{height:230vh}
 @media (max-width:820px){
-  /* category label stacks above the title instead of overflowing the card edge */
   .pcard-head{flex-direction:column;gap:6px;padding-inline-end:22px}
   .pcard-head .cat{order:-1;padding-top:0;text-align:start;flex:none;max-width:100%}
   .pcard h3{padding-inline-end:0;max-width:100%}
-  /* WORK. / أعمالي fully inside the viewport at zoom start (was 30vw, edge to edge) */
   .work-word{font-size:25vw}
 }
-/* ===== v8 polish: entrance choreography + micro-interactions ===== */
 html.js body:not(.entered) .hero-badge,html.js body:not(.entered) .hero-name,
 html.js body:not(.entered) .hero-intro,html.js body:not(.entered) .hero-ctas{
   opacity:0;transform:translateY(26px);filter:blur(8px)}
@@ -628,9 +577,7 @@ html.js body.entered .hero-badge{transition-delay:.05s}
 html.js body.entered .hero-name{transition-delay:.16s}
 html.js body.entered .hero-intro{transition-delay:.34s}
 html.js body.entered .hero-ctas{transition-delay:.44s}
-/* staggered section reveals */
 .reveal{transition-delay:var(--rd,0s)}
-/* button shine sweep + magnetic offset (JS sets --mx/--my, fine pointers) */
 .pill-btn{position:relative;overflow:hidden;
   transform:translate(var(--mx,0px),var(--my,0px))}
 .pill-btn::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -638,7 +585,6 @@ html.js body.entered .hero-ctas{transition-delay:.44s}
   transform:translateX(-130%);transition:transform .65s ease}
 .pill-btn:hover::after{transform:translateX(130%)}
 .pill-btn:hover{transform:translate(var(--mx,0px),calc(var(--my,0px) - 2px))}
-/* chips + links micro-interactions */
 .chip{transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s ease,background .3s ease,box-shadow .3s ease}
 .chip:hover{transform:translateY(-3px);border-color:var(--accent2);
   background:rgba(128,128,128,.16);box-shadow:0 10px 24px -12px rgba(128,128,128,.65)}
@@ -648,17 +594,14 @@ html[dir="rtl"] .social-list a:hover .handle{transform:translateX(4px)}
 .pcard-text .links a span:last-child{transition:transform .3s ease;display:inline-block}
 .pcard-text .links a:hover span:last-child{transform:translate(3px,-3px)}
 html[dir="rtl"] .pcard-text .links a:hover span:last-child{transform:translate(-3px,-3px)}
-/* cursor-reactive card glow (fine pointers; JS sets --cx/--cy) */
 .pcard::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;
   transition:opacity .45s ease;
   background:radial-gradient(520px circle at var(--cx,50%) var(--cy,50%),rgba(255,255,255,.16),transparent 62%)}
 .pcard>*{position:relative;z-index:2}
 @media (hover:hover) and (pointer:fine){.pcard:hover::before{opacity:1}}
-/* theme view-transition circular reveal (JS, progressive enhancement) */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-new(root){z-index:1}
 ::view-transition-old(root){z-index:0}
-/* language swap fade */
 html.lang-swap main,html.lang-swap header{opacity:.25;filter:blur(3px)}
 main,header{transition:opacity .22s ease,filter .22s ease}
 @media (prefers-reduced-motion:reduce){
@@ -668,7 +611,6 @@ main,header{transition:opacity .22s ease,filter .22s ease}
   html.js body:not(.entered) .portrait{transform:translateX(-50%)}
   .pill-btn::after{display:none}
 }
-/* ===== v8 mobile-first experience (<=820px): own design, not shrunk PC ===== */
 @media (max-width:820px){
   *{-webkit-tap-highlight-color:transparent}
   button,a,input,select,textarea{touch-action:manipulation}
@@ -678,7 +620,6 @@ main,header{transition:opacity .22s ease,filter .22s ease}
   .lang-btn,.icon-btn{min-width:46px;min-height:46px;padding-inline:12px}
   #peekRobot{width:40px;height:32px;top:-21px}
   #floatTop{bottom:calc(18px + env(safe-area-inset-bottom));inset-inline-end:18px;width:54px;height:54px}
-  /* hero composition */
   #home{min-height:100svh}
   .hero-badge{top:calc(86px + env(safe-area-inset-top));inset-inline:0;margin-inline:auto;width:fit-content;
     font-size:13px;padding:9px 16px;white-space:nowrap}
@@ -689,7 +630,6 @@ main,header{transition:opacity .22s ease,filter .22s ease}
     line-height:1.5;padding:13px 16px;border-radius:18px}
   .hero-ctas{bottom:calc(18px + env(safe-area-inset-bottom));inset-inline:16px;gap:10px}
   .hero-ctas .pill-btn{min-height:56px;font-size:15px;padding-inline:12px;flex:1}
-  /* sections rhythm + type */
   #about,#skills,#education{padding:64px 0 72px}
   #projects{padding:64px 0 80px}
   #contact{padding:64px 0 72px}
@@ -698,7 +638,6 @@ main,header{transition:opacity .22s ease,filter .22s ease}
   .about-cols{margin-top:40px;gap:30px}
   .about-btns{flex-direction:column}
   .about-btns .pill-btn{min-width:0;width:100%;min-height:56px}
-  /* skills: compact uncropped iso stage + readable categories */
   .iso-sticky{padding:26px 0 2px}
   .iso-scene{width:min(330px,76vw)}
   .iso-panel{width:86%;padding:16px;border-radius:16px}
@@ -708,7 +647,6 @@ main,header{transition:opacity .22s ease,filter .22s ease}
   .skill-cat p{font-size:16px}
   .chips{gap:9px}
   .chip{min-height:44px;padding:10px 16px;font-size:13.5px}
-  /* work + cards thumb-friendly */
   #work{height:205vh}
   .cards{gap:28px;margin-top:36px}
   .pcard{border-radius:22px;padding-top:26px;padding-inline-start:20px}
@@ -732,7 +670,6 @@ main,header{transition:opacity .22s ease,filter .22s ease}
   .browser .b-hero{padding:6px 16px 18px}
   .browser .b-cards{padding:0 16px 18px;gap:9px}
   .browser .b-cards div{height:56px}
-  /* education / contact / footer */
   .edu-card{padding:28px 22px;border-radius:22px}
   .edu-card h3{font-size:27px}
   .edu-wrap::before{transform:translate(10px,10px)}
@@ -751,7 +688,6 @@ main,header{transition:opacity .22s ease,filter .22s ease}
   .foot-links a{justify-content:center;background:rgba(255,255,255,.06)}
   #toTop{grid-column:1/-1;min-height:54px}
   .foot-name{font-size:17vw}
-  /* menu sheet */
   #mobileMenu{padding:calc(18px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom))}
   #mobileMenu nav a{font-size:clamp(38px,11vw,52px);min-height:64px;display:flex;align-items:center;
     opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
@@ -768,8 +704,6 @@ main,header{transition:opacity .22s ease,filter .22s ease}
   .hero-badge{font-size:12.5px;padding:8px 13px}
   .sentence{font-size:24px}
 }
-
-/* ===== v9: name-reveal parallax + hill + premium phone parity ===== */
 .hero-name{transform:translate3d(var(--name-x,0px),var(--name-y,0px),0) scale(var(--name-s,1));will-change:transform}
 .hero-name .w1{transform:translateX(var(--w1-x,0px))}
 .hero-name .w2{transform:translateX(var(--w2-x,0px))}
@@ -791,10 +725,6 @@ body.hero-live .hero-intro,body.hero-live .hero-ctas{transition:opacity .6s ease
   .portrait{transform:translateX(-50%) !important}
   .hero-name .w1,.hero-name .w2{transform:none !important}
 }
-
-/* ===== v10: four Skills panels, sticky stage pinned for whole section ===== */
-/* root cause was overflow:hidden ancestors (.dark-sec/body) breaking sticky;
-   now overflow:clip. Phone stage is sticky too (was position:relative). */
 #skills{overflow:clip}
 .skills-grid{align-items:start}
 .iso-sticky{z-index:4}
@@ -837,8 +767,6 @@ body.hero-live .hero-intro,body.hero-live .hero-ctas{transition:opacity .6s ease
   .iso-scene{width:82vw}
   .skill-cat{scroll-margin-top:352px}
 }
-
-/* v10 tuning: stage stays pinned through last category; phone stage is a pinned card */
 @media (min-width:1101px){
   #skillCats{padding-bottom:30vh}
   .iso-sticky{height:min(600px,calc(100vh - 170px));min-height:440px}
@@ -858,13 +786,10 @@ body.hero-live .hero-intro,body.hero-live .hero-ctas{transition:opacity .6s ease
   .iso-sticky{height:258px;min-height:258px}
   .iso-scene{width:66vw}
 }
-
 @media (max-width:1100px){
   .iso-sticky{overflow:hidden}
   .iso-scene{transform:translateY(14px) scale(.93)}
 }
-
-/* v10 video polish: voxel intro, electric reveal rim, premium details */
 #intro{background:
   linear-gradient(rgba(128,128,128,.10) 1px,transparent 1px),
   linear-gradient(90deg,rgba(128,128,128,.10) 1px,transparent 1px),
@@ -892,8 +817,6 @@ html[dir="rtl"] .sec-label::after{background:linear-gradient(-90deg,currentColor
   .iso-scene{transform:translateY(20px) scale(.90)}
   .skill-cat{scroll-margin-top:400px}
 }
-
-/* ===== v11 monochrome luxury rebrand ===== */
 .gs-logo{display:block;width:100%;height:100%}
 .logo .gs{background:#fff;border:1px solid rgba(10,10,10,.14);box-shadow:0 10px 26px -12px rgba(0,0,0,.35);overflow:hidden;padding:0}
 .mm-gs{width:46px;height:46px;border-radius:14px;display:inline-block;overflow:hidden;flex:none}
@@ -911,8 +834,6 @@ html[data-theme="dark"] #scrollProgress{background:linear-gradient(90deg,#f5f5f5
 ::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:#8a8a8a;border-radius:99px;border:3px solid var(--bg)}
 html{scrollbar-color:#8a8a8a var(--bg)}
-
-/* ===== v12 spectacular every-entry intro ===== */
 html:not(.js) #intro{display:none}
 html.intro-lock,html.intro-lock body{overflow:hidden}
 #intro{isolation:isolate;opacity:1;transition:opacity .68s cubic-bezier(.65,0,.25,1);
@@ -1009,9 +930,6 @@ html.js body:not(.entered) #siteHeader{opacity:0;transform:translateY(-18px)}
   html.js body:not(.entered) #siteHeader{opacity:1;transform:none}
   @keyframes introReducedFade{from{opacity:0}to{opacity:1}}
 }
-
-/* ===== v13: shared-element intro — logo + robot + letters fly home ===== */
-/* neutralise legacy v10 '#intro .mono span' voxel-text rule inside the scene */
 #intro .mono .intro-letter,#intro .mono .intro-space,#intro .mono .intro-word,#intro .mono .intro-title span{
   font-size:inherit;background:none;-webkit-background-clip:border-box;background-clip:border-box;
   color:inherit;filter:none;letter-spacing:inherit}
@@ -1101,6 +1019,15 @@ body.intro-landed #peekRobot{opacity:1;transform:translate(-50%,0)}
     transform:none !important;filter:none !important}
   .intro-name::after,.intro-bot-arm,.intro-bot-eyes,.intro-bot-antenna{animation:none !important}
 }
+.gs-logo,#peekRobot svg,.intro-robot svg{shape-rendering:geometricPrecision}
+#peekRobot{filter:none}
+#peekRobot::before{content:"";position:absolute;inset:18% 8% -22%;border-radius:50%;z-index:-1;
+  background:radial-gradient(ellipse at center,rgba(128,128,128,.55),rgba(128,128,128,0) 70%);filter:blur(7px)}
+.flip-fly{will-change:auto}
+.hero-glow,.blob-glow{will-change:transform,opacity}
+.iso-panel,.iso-parallax,.pcard,.foot-name{will-change:auto}
+.portrait picture{display:contents}
+.cursor-glow{left:0;top:0}
 </style>
 </head>
 <body>
@@ -1116,10 +1043,10 @@ body.intro-landed #peekRobot{opacity:1;transform:translate(-50%,0)}
       <div class="intro-top">
         <div class="intro-logo-wrap" id="introLogo">
           <span class="intro-ring"></span><span class="intro-ring r2"></span>
-          <svg class="gs-logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fff"/><rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#0a0a0a" stroke-opacity=".14"/><g fill="none" stroke="#0a0a0a" stroke-width="4.6" stroke-linecap="round"><path d="M37 21.5A13.5 13.5 0 1 0 37 42.5V33H27"/><path d="M50 23.5c-2.2-3.4-9.5-3.8-11 .4-1.3 3.7 2.4 5.4 6 6.6 3.9 1.3 6.8 2.9 5.7 6.7-1.2 4.2-9.3 4.4-12 .6"/></g></svg>
+          <svg class="gs-logo" viewBox="0 0 64 64" shape-rendering="geometricPrecision" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fff"/><rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#0a0a0a" stroke-opacity=".14"/><g fill="none" stroke="#0a0a0a" stroke-width="4.6" stroke-linecap="round"><path d="M37 21.5A13.5 13.5 0 1 0 37 42.5V33H27"/><path d="M50 23.5c-2.2-3.4-9.5-3.8-11 .4-1.3 3.7 2.4 5.4 6 6.6 3.9 1.3 6.8 2.9 5.7 6.7-1.2 4.2-9.3 4.4-12 .6"/></g></svg>
           <span class="intro-shine"></span>
         </div>
-        <div class="intro-robot" id="introRobot"><svg viewBox="0 0 120 100" aria-hidden="true">
+        <div class="intro-robot" id="introRobot"><svg viewBox="0 0 120 100" aria-hidden="true" shape-rendering="geometricPrecision">
         <line x1="60" y1="18" x2="60" y2="6" stroke="#9a9a9a" stroke-width="5" stroke-linecap="round"/>
         <circle class="intro-bot-antenna" cx="60" cy="6" r="6" fill="#f5f5f5"/>
         <rect x="8" y="42" width="14" height="30" rx="7" fill="#2b2b2b" stroke="#8a8a8a" stroke-width="3"/>
@@ -1179,14 +1106,14 @@ body.intro-landed #peekRobot{opacity:1;transform:translate(-50%,0)}
 <header id="siteHeader" data-tone="paper">
   <div class="bar">
     <div id="peekRobot" aria-hidden="true">
-      <svg viewBox="0 0 60 44"><rect x="8" y="10" width="44" height="34" rx="14" fill="#202020" stroke="#808080" stroke-width="2.5"/>
+      <svg viewBox="0 0 60 44" shape-rendering="geometricPrecision"><rect x="8" y="10" width="44" height="34" rx="14" fill="#202020" stroke="#808080" stroke-width="2.5"/>
       <line x1="30" y1="10" x2="30" y2="2" stroke="#808080" stroke-width="3" stroke-linecap="round"/>
       <circle cx="30" cy="3" r="3.5" fill="#717171"/>
       <g class="bot-eyes" id="botEyes"><circle cx="21" cy="26" r="4" fill="#b4b4b4"/><circle cx="39" cy="26" r="4" fill="#b4b4b4"/></g>
       <path d="M22 36 Q30 41 38 36" stroke="#b4b4b4" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
     </div>
     <a class="logo" href="#home" aria-label="Galal Shorbagy">
-      <span class="gs"><svg class="gs-logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fff"/><rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#0a0a0a" stroke-opacity=".14"/><g fill="none" stroke="#0a0a0a" stroke-width="4.6" stroke-linecap="round"><path d="M37 21.5A13.5 13.5 0 1 0 37 42.5V33H27"/><path d="M50 23.5c-2.2-3.4-9.5-3.8-11 .4-1.3 3.7 2.4 5.4 6 6.6 3.9 1.3 6.8 2.9 5.7 6.7-1.2 4.2-9.3 4.4-12 .6"/></g></svg></span>
+      <span class="gs"><svg class="gs-logo" viewBox="0 0 64 64" shape-rendering="geometricPrecision" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fff"/><rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#0a0a0a" stroke-opacity=".14"/><g fill="none" stroke="#0a0a0a" stroke-width="4.6" stroke-linecap="round"><path d="M37 21.5A13.5 13.5 0 1 0 37 42.5V33H27"/><path d="M50 23.5c-2.2-3.4-9.5-3.8-11 .4-1.3 3.7 2.4 5.4 6 6.6 3.9 1.3 6.8 2.9 5.7 6.7-1.2 4.2-9.3 4.4-12 .6"/></g></svg></span>
       <span class="who"><b data-i18n="name">Galal Shorbagy</b><small data-i18n="title">AI Student &amp; Web Developer</small></span>
     </a>
     <nav class="nav-pill" id="navPill" aria-label="Main"><span class="nav-blob" id="navBlob" aria-hidden="true"></span>
@@ -1210,7 +1137,7 @@ body.intro-landed #peekRobot{opacity:1;transform:translate(-50%,0)}
 
 <div id="mobileMenu" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="mm-top">
-    <span class="gs mm-gs"><svg class="gs-logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fff"/><rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#0a0a0a" stroke-opacity=".14"/><g fill="none" stroke="#0a0a0a" stroke-width="4.6" stroke-linecap="round"><path d="M37 21.5A13.5 13.5 0 1 0 37 42.5V33H27"/><path d="M50 23.5c-2.2-3.4-9.5-3.8-11 .4-1.3 3.7 2.4 5.4 6 6.6 3.9 1.3 6.8 2.9 5.7 6.7-1.2 4.2-9.3 4.4-12 .6"/></g></svg></span>
+    <span class="gs mm-gs"><svg class="gs-logo" viewBox="0 0 64 64" shape-rendering="geometricPrecision" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fff"/><rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#0a0a0a" stroke-opacity=".14"/><g fill="none" stroke="#0a0a0a" stroke-width="4.6" stroke-linecap="round"><path d="M37 21.5A13.5 13.5 0 1 0 37 42.5V33H27"/><path d="M50 23.5c-2.2-3.4-9.5-3.8-11 .4-1.3 3.7 2.4 5.4 6 6.6 3.9 1.3 6.8 2.9 5.7 6.7-1.2 4.2-9.3 4.4-12 .6"/></g></svg></span>
     <button id="closeMenu" type="button" data-i18n-aria="closeAria" aria-label="Close menu">✕</button>
   </div>
   <nav>
@@ -1235,9 +1162,9 @@ body.intro-landed #peekRobot{opacity:1;transform:translate(-50%,0)}
     <div class="hero-badge"><span class="dot"></span><span data-i18n="title">AI Student &amp; Web Developer</span></div>
     <h1 class="hero-name" id="heroName"><span class="w1" data-text="Galal" data-i18n="name1">Galal</span> <span class="w2" data-text="Shorbagy" data-i18n="name2">Shorbagy</span></h1>
     <div class="portrait" id="portrait">
-      <img src="assets/portrait-human.png" alt="Galal Shorbagy" width="1024" height="1280" fetchpriority="high">
+      <picture><source type="image/webp" srcset="assets/portrait-human.webp"><img src="assets/portrait-human.png" alt="Galal Shorbagy" width="1024" height="1280" fetchpriority="high" decoding="async"></picture>
       <div class="blob-glow" id="blobGlow"></div>
-      <img class="robot" id="robotImg" src="assets/portrait-robot.png" alt="" aria-hidden="true" width="987" height="1180" decoding="async">
+      <picture><source type="image/webp" srcset="assets/portrait-robot.webp"><img class="robot" id="robotImg" src="assets/portrait-robot.png" alt="" aria-hidden="true" width="1024" height="1280" decoding="async"></picture>
       <canvas id="portraitCanvas" aria-hidden="true"></canvas>
     </div>
     <p class="hero-intro" data-i18n-html="heroIntro">First-year student at the <b>Faculty of Computers and Information</b>, AI Program, Zagazig National University. I build websites and business systems.</p>
@@ -1519,7 +1446,7 @@ body.intro-landed #peekRobot{opacity:1;transform:translate(-50%,0)}
 <footer data-tone="night">
   <div class="wrap">
     <div class="foot-top">
-      <p class="where"><span class="gs foot-gs"><svg class="gs-logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fff"/><rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#0a0a0a" stroke-opacity=".14"/><g fill="none" stroke="#0a0a0a" stroke-width="4.6" stroke-linecap="round"><path d="M37 21.5A13.5 13.5 0 1 0 37 42.5V33H27"/><path d="M50 23.5c-2.2-3.4-9.5-3.8-11 .4-1.3 3.7 2.4 5.4 6 6.6 3.9 1.3 6.8 2.9 5.7 6.7-1.2 4.2-9.3 4.4-12 .6"/></g></svg></span> <b data-i18n="name">Galal Shorbagy</b> · <span data-i18n="city">Kafr Saqr, Sharqia, Egypt</span></p>
+      <p class="where"><span class="gs foot-gs"><svg class="gs-logo" viewBox="0 0 64 64" shape-rendering="geometricPrecision" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fff"/><rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#0a0a0a" stroke-opacity=".14"/><g fill="none" stroke="#0a0a0a" stroke-width="4.6" stroke-linecap="round"><path d="M37 21.5A13.5 13.5 0 1 0 37 42.5V33H27"/><path d="M50 23.5c-2.2-3.4-9.5-3.8-11 .4-1.3 3.7 2.4 5.4 6 6.6 3.9 1.3 6.8 2.9 5.7 6.7-1.2 4.2-9.3 4.4-12 .6"/></g></svg></span> <b data-i18n="name">Galal Shorbagy</b> · <span data-i18n="city">Kafr Saqr, Sharqia, Egypt</span></p>
       <nav class="foot-links" aria-label="Footer">
         <a href="#about" data-i18n="navAbout">About</a>
         <a href="#skills" data-i18n="navSkills">Skills</a>
@@ -1535,8 +1462,6 @@ body.intro-landed #peekRobot{opacity:1;transform:translate(-50%,0)}
 <button id="floatTop" type="button" data-i18n-aria="backTop" aria-label="Back to top">↑</button>
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script>
 'use strict';
@@ -2330,7 +2255,7 @@ addEventListener('pointermove',function(e){
     parTarget.y=Math.max(-1,Math.min(1,e.clientY/innerHeight*2-1));
     lastPointerAt=performance.now();
   }
-  var eyes=$('#botEyes');
+  var eyes=window.__eyes||(window.__eyes=$('#botEyes'));
   if(eyes&&peek){var r=peek.getBoundingClientRect();
     eyeTarget.x=Math.max(-2.6,Math.min(2.6,(e.clientX-(r.left+r.width/2))/220));
     eyeTarget.y=Math.max(-1.6,Math.min(1.6,(e.clientY-(r.top+r.height/2))/220));}
@@ -2422,7 +2347,7 @@ function applyScrubs(now,dt){
   var progT=geo.docH>0?clamp01(window.scrollY/geo.docH):0;
   progSmooth+=(progT-progSmooth)*(reduced?1:(1-Math.exp(-dt*8)));
   if(Math.abs(progT-progSmooth)<.0005)progSmooth=progT;
-  $('#scrollProgress').style.transform='scaleX('+progSmooth.toFixed(4)+')';
+  (window.__sp||(window.__sp=$('#scrollProgress'))).style.transform='scaleX('+progSmooth.toFixed(4)+')';
   /* tone from cached geometry */
   var mid=y+vh*.32,tone='paper';
   for(var i=0;i<geo.tones.length;i++){var s=geo.tones[i];
@@ -2454,7 +2379,7 @@ function applyScrubs(now,dt){
   }
   /* footer giant-name parallax reveal */
   var footP=reduced?1:clamp01((y+vh-geo.footTop)/(vh*.85));
-  document.querySelector('.foot-name').style.setProperty('--foot-y',(26-footP*12).toFixed(2)+'%');
+  (window.__fn||(window.__fn=document.querySelector('.foot-name'))).style.setProperty('--foot-y',(26-footP*12).toFixed(2)+'%');
   /* sticky cards */
   if(y+vh>geo.projTop&&y<geo.projTop+geo.projH){
     var activeCard=0;
@@ -2543,12 +2468,12 @@ function ticker(now){
       document.body.classList.add('hero-live');
     window.__heroParallax={x:+parCur.x.toFixed(3),y:+parCur.y.toFixed(3),
       nameX:+nameX.toFixed(1),portX:+portX.toFixed(1),scroll:+hp.toFixed(3)};
-    $('#heroName').style.setProperty('--sheen',sheenSmooth.toFixed(2)+'%');
-    glow.style.left=glowSmooth.x.toFixed(1)+'px';glow.style.top=glowSmooth.y.toFixed(1)+'px';
+    (window.__hn||(window.__hn=$('#heroName'))).style.setProperty('--sheen',sheenSmooth.toFixed(2)+'%');
+    glow.style.transform='translate3d('+(glowSmooth.x-280).toFixed(1)+'px,'+(glowSmooth.y-280).toFixed(1)+'px,0)';
     glow.classList.toggle('on',glowOn);
   }
   eyeSmooth.x+=(eyeTarget.x-eyeSmooth.x)*k;eyeSmooth.y+=(eyeTarget.y-eyeSmooth.y)*k;
-  var eyes=$('#botEyes');
+  var eyes=window.__eyes||(window.__eyes=$('#botEyes'));
   if(eyes)eyes.style.transform='translate('+eyeSmooth.x.toFixed(2)+'px,'+eyeSmooth.y.toFixed(2)+'px)';
   /* touch auto-sweep */
   if(!finePointer&&!reduced&&heroVisible&&!userTouch){
@@ -2568,7 +2493,7 @@ function ticker(now){
   }
   renderPanels(1-Math.exp(-dt*5.5));
   if(geo)applyScrubs(now,dt);
-  drawGround(now,dt);
+  if(!window.__gLast||now-window.__gLast>=32){drawGround(now,window.__gLast?(now-window.__gLast)/1000:dt);window.__gLast=now;}
   window.__motionStats={frames:motionFrames,fps:motionFrames?Math.round(motionFrames/motionDtTotal):0,
     smoothY:Math.round(smoothY),scrollY:Math.round(window.scrollY),lenis:!!lenis};
 }
@@ -2647,7 +2572,7 @@ function drawGround(now,dt){
       /* travelling wave: each isoline breathes in sequence — the field flows */
       r*=1+.02*Math.sin(t*.45-i*.55+cn[2]);
       gCtx.beginPath();
-      for(var j=0;j<=32;j++){var a=j/32*Math.PI*2;
+      for(var j=0;j<=24;j++){var a=j/24*Math.PI*2;
         var wob=1+.09*Math.sin(a*3+cn[2]*1.7+r*.012+t*.14)
                  +.05*Math.sin(a*5+cn[2]-t*.1);
         var x=cx+Math.cos(a)*r*1.35*wob,y=cy+Math.sin(a)*r*wob;
@@ -2667,7 +2592,7 @@ function drawGround(now,dt){
   if(!reduced){for(var ri=0;ri<8;ri++){
     var rr2=(52+ri*46)*(1+.03*Math.sin(t*.8-ri*.6));
     gCtx.beginPath();
-    for(var rj=0;rj<=40;rj++){var ra=rj/40*Math.PI*2;
+    for(var rj=0;rj<=32;rj++){var ra=rj/32*Math.PI*2;
       var rw=1+.07*Math.sin(ra*3+t*.5+ri*.45)+.04*Math.sin(ra*5-t*.35);
       var rx2=mouseSmooth.x+Math.cos(ra)*rr2*1.28*rw;
       var ry2=mouseSmooth.y+Math.sin(ra)*rr2*.82*rw;
@@ -2697,7 +2622,7 @@ var workCanvas=$('#workCanvas'),wCtx=workCanvas?workCanvas.getContext('2d'):null
 function drawWorkCanvas(now,wp){
   if(!wCtx||!workCanvas.clientWidth)return;
   var w=workCanvas.clientWidth,h=workCanvas.clientHeight;
-  var d=Math.min(2,devicePixelRatio||1);
+  var d=Math.min(1.5,devicePixelRatio||1);
   if(workCanvas.width!==Math.round(w*d)){workCanvas.width=Math.round(w*d);workCanvas.height=Math.round(h*d);}
   wCtx.setTransform(d,0,0,d,0,0);
   wCtx.clearRect(0,0,w,h);
